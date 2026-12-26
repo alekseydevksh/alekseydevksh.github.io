@@ -1,0 +1,136 @@
+import { create } from 'zustand';
+import type { InkId } from '@/content/ink';
+import type { PlaceId } from '@/content/places';
+import type { Exercise } from './lifts';
+import { fixes, type FixId } from './puzzles';
+import { SPAWN, rides, type Point } from './world';
+
+export const tokens = [
+  { name: 'Brick', value: '#cf4a2c' },
+  { name: 'Marigold', value: '#e8a71c' },
+  { name: 'Pine', value: '#1f8a5b' },
+  { name: 'Cobalt', value: '#2f5fd0' },
+];
+export const FLOORS = 6;
+
+interface CityState {
+  started: boolean;
+  night: boolean;
+  /** null: every building still uses its own colour. */
+  accent: string | null;
+  near: PlaceId | null;
+  /** Index in `rides`: the one under the player and the one close enough to take. */
+  ride: number | null;
+  nearRide: number | null;
+  muted: boolean;
+  open: PlaceId | null;
+  visited: PlaceId[];
+  /** Which floors of the platform already run on the new stack. */
+  floors: boolean[];
+  inked: InkId[];
+  /** Market stalls that are down, by index. */
+  broken: boolean[];
+  /** Data runs through the underground pipes. */
+  piped: boolean;
+  /** The school MVP is live. */
+  launched: boolean;
+  /** The bank runs on the new interface. */
+  released: boolean;
+  /** One hour tracked at Everhour. */
+  tracked: boolean;
+  fixed: FixId[];
+  /** Countries stamped at the airport. */
+  stamped: string[];
+  exercise: Exercise;
+  plates: number;
+  start: () => void;
+  toggleNight: () => void;
+  setAccent: (accent: string) => void;
+  setNear: (near: PlaceId | null) => void;
+  setNearRide: (nearRide: number | null) => void;
+  /** Gets on what is near, or off again. */
+  hop: () => void;
+  toggleSound: () => void;
+  enter: () => void;
+  close: () => void;
+  migrate: (floor: number) => void;
+  finishInk: (id: InkId) => void;
+  toggleStall: (stall: number) => void;
+  set: (change: Partial<Pick<CityState, 'piped' | 'launched' | 'released' | 'tracked'>>) => void;
+  toggleFix: (id: FixId) => void;
+  stamp: (country: string) => void;
+  setExercise: (exercise: Exercise) => void;
+  setPlates: (plates: number) => void;
+}
+
+const savedMute = () => {
+  try { return localStorage.getItem('muted') === 'true'; } catch { return false; }
+};
+
+export const useCity = create<CityState>((set) => ({
+  started: false,
+  night: false,
+  accent: null,
+  near: null,
+  ride: null,
+  nearRide: null,
+  muted: savedMute(),
+  open: null,
+  visited: [],
+  floors: Array(FLOORS).fill(false),
+  inked: [],
+  broken: [false, false, false],
+  piped: false,
+  launched: false,
+  released: false,
+  tracked: false,
+  fixed: [],
+  stamped: [],
+  exercise: 'snatch',
+  plates: 1,
+  start: () => set({ started: true }),
+  toggleNight: () => set((s) => ({ night: !s.night })),
+  setAccent: (accent) => set({ accent }),
+  setNear: (near) => set((s) => (s.near === near ? s : { near })),
+  setNearRide: (nearRide) => set((s) => (s.nearRide === nearRide ? s : { nearRide })),
+  hop: () => set((s) => (!s.started || s.open ? s : s.ride !== null ? { ride: null } : { ride: s.nearRide, nearRide: null })),
+  toggleSound: () =>
+    set((s) => {
+      try { localStorage.setItem('muted', String(!s.muted)); } catch { /* private mode */ }
+      return { muted: !s.muted };
+    }),
+  enter: () =>
+    set((s) =>
+      s.near && !s.open && s.started
+        ? { open: s.near, visited: s.visited.includes(s.near) ? s.visited : [...s.visited, s.near] }
+        : s,
+    ),
+  close: () => set({ open: null }),
+  migrate: (floor) => set((s) => ({ floors: s.floors.map((done, i) => done || i === floor) })),
+  finishInk: (id) => set((s) => (s.inked.includes(id) ? s : { inked: [...s.inked, id] })),
+  toggleStall: (stall) => set((s) => ({ broken: s.broken.map((down, i) => (i === stall ? !down : down)) })),
+  set: (change) => set(change),
+  toggleFix: (id) => set((s) => ({ fixed: s.fixed.includes(id) ? s.fixed.filter((f) => f !== id) : [...s.fixed, id] })),
+  stamp: (country) => set((s) => (s.stamped.includes(country) ? s : { stamped: [...s.stamped, country] })),
+  setExercise: (exercise) => set({ exercise }),
+  setPlates: (plates) => set({ plates }),
+}));
+
+export const FIX_COUNT = fixes.length;
+
+/** Values that change every frame stay outside React, so moving never re-renders anything. */
+export const live = {
+  pos: { ...SPAWN } as Point,
+  heading: 0,
+  /** Where the body really faces and how high it stands, for the board under it. */
+  turn: 0,
+  height: 0.12,
+  velocity: { x: 0, z: 0 },
+  rides: rides.map((r) => ({ ...r })),
+  speed: 0,
+  target: null as Point | null,
+  stick: { x: 0, z: 0 },
+  keys: new Set<string>(),
+  /** The rep being lifted in the gym. `at` is a performance.now() timestamp. */
+  rep: null as { at: number; good: boolean } | null,
+};
