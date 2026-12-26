@@ -38,6 +38,14 @@ interface CityState {
   released: boolean;
   /** One hour tracked at Everhour. */
   tracked: boolean;
+  /** Column of every ticket on the help desk board: to do, doing, done. */
+  tickets: number[];
+  /** What the pension app shows after publishing. */
+  headline: string | null;
+  /** The one button design all stores share. */
+  storeButton: string | null;
+  /** The junior engineers are ready for client work. */
+  mentored: boolean;
   fixed: FixId[];
   /** Countries stamped at the airport. */
   stamped: string[];
@@ -56,7 +64,8 @@ interface CityState {
   migrate: (floor: number) => void;
   finishInk: (id: InkId) => void;
   toggleStall: (stall: number) => void;
-  set: (change: Partial<Pick<CityState, 'piped' | 'launched' | 'released' | 'tracked'>>) => void;
+  set: (change: Partial<Pick<CityState, 'piped' | 'launched' | 'released' | 'tracked' | 'headline' | 'storeButton' | 'mentored'>>) => void;
+  moveTicket: (ticket: number, column: number) => void;
   toggleFix: (id: FixId) => void;
   stamp: (country: string) => void;
   setExercise: (exercise: Exercise) => void;
@@ -84,6 +93,10 @@ export const useCity = create<CityState>((set) => ({
   launched: false,
   released: false,
   tracked: false,
+  tickets: [0, 0, 0, 1],
+  headline: null,
+  storeButton: null,
+  mentored: false,
   fixed: [],
   stamped: [],
   exercise: 'snatch',
@@ -110,6 +123,7 @@ export const useCity = create<CityState>((set) => ({
   finishInk: (id) => set((s) => (s.inked.includes(id) ? s : { inked: [...s.inked, id] })),
   toggleStall: (stall) => set((s) => ({ broken: s.broken.map((down, i) => (i === stall ? !down : down)) })),
   set: (change) => set(change),
+  moveTicket: (ticket, column) => set((s) => ({ tickets: s.tickets.map((c, i) => (i === ticket ? column : c)) })),
   toggleFix: (id) => set((s) => ({ fixed: s.fixed.includes(id) ? s.fixed.filter((f) => f !== id) : [...s.fixed, id] })),
   stamp: (country) => set((s) => (s.stamped.includes(country) ? s : { stamped: [...s.stamped, country] })),
   setExercise: (exercise) => set({ exercise }),

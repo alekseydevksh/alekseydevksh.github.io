@@ -7,6 +7,7 @@ import { startSound } from '@/game/sound';
 import { useCity } from '@/game/store';
 import { rides } from '@/game/world';
 import { GymPanel } from './GymPanel';
+import { Shirt, Speaker } from './icons';
 import { MiniMap } from './MiniMap';
 import { PlaceCard } from './PlaceCard';
 import { Stick } from './Stick';
@@ -71,11 +72,11 @@ export function City() {
               <Link className="text-link" href="/classic">Classic version</Link>
             </div>
             <div className="switches">
-              <button className="sign quiet" onClick={(e) => { toggleNight(); e.currentTarget.blur(); }}>
-                {night ? 'White T-shirt, day' : 'Black T-shirt, night'}
+              <button className="sign quiet" aria-label={night ? 'Switch to day' : 'Switch to night'} onClick={(e) => { toggleNight(); e.currentTarget.blur(); }}>
+                <Shirt black={night} />
               </button>
-              <button className="sign quiet" onClick={(e) => { toggleSound(); e.currentTarget.blur(); }}>
-                {muted ? 'Turn sound on' : 'Turn sound off'}
+              <button className="sign quiet" aria-label={muted ? 'Turn sound on' : 'Turn sound off'} onClick={(e) => { toggleSound(); e.currentTarget.blur(); }}>
+                <Speaker off={muted} />
               </button>
             </div>
           </div>

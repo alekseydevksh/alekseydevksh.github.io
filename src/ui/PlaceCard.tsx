@@ -6,11 +6,15 @@ import { useCity } from '@/game/store';
 import { buildings } from '@/game/world';
 import { Bank } from './games/Bank';
 import { Cafe } from './games/Cafe';
+import { HelpDesk } from './games/HelpDesk';
 import { Market } from './games/Market';
 import { OneHour } from './games/OneHour';
+import { Pension } from './games/Pension';
 import { School } from './games/School';
 import { Shops } from './games/Shops';
 import { SpeedLab } from './games/SpeedLab';
+import { Stores } from './games/Stores';
+import { TeamHouse } from './games/TeamHouse';
 import { Underground } from './games/Underground';
 import { PlatformFloors } from './PlatformFloors';
 import { SnakeGame } from './SnakeGame';
@@ -33,6 +37,10 @@ const games: Partial<Record<PlaceId, ComponentType>> = {
   travel: Travel,
   everhour: OneHour,
   cafe: Cafe,
+  team: TeamHouse,
+  helpdesk: HelpDesk,
+  pension: Pension,
+  stores: Stores,
 };
 /** These cards already say everything themselves. */
 const OWN_FACTS: PlaceId[] = ['platform', 'tattoo', 'travel'];

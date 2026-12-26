@@ -5,6 +5,7 @@ import { MathUtils, type Group } from 'three';
 import { landTexture } from './globe';
 import { Block, Copies, type Item } from './shapes';
 import { FIX_COUNT, useCity } from './store';
+import { Juniors, Phone, StoreRow, TaskBoard } from './WorkRoofs';
 import type { BuildingData } from './world';
 
 const GOLD = '#e8b12a';
@@ -81,6 +82,10 @@ export function Roof({ b, trim }: { b: BuildingData; trim: string }) {
     case 'everhour': return <Hourglass y={b.h} trim={trim} />;
     case 'cafe': return <Mug y={b.h} trim={trim} />;
     case 'control': return <Gauge y={b.h} trim={trim} />;
+    case 'team': return <Juniors y={b.h} trim={trim} />;
+    case 'helpdesk': return <TaskBoard y={b.h} trim={trim} />;
+    case 'pension': return <Phone y={b.h} trim={trim} />;
+    case 'stores': return <StoreRow y={b.h} trim={trim} />;
     default: return null;
   }
 }

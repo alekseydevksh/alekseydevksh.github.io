@@ -85,6 +85,30 @@ function drawInk(c: CanvasRenderingContext2D, id: InkId, coloured: boolean, line
   stroke(fill, line, 3);
 }
 
+/** The screen of the big phone on the pension roof. */
+export function phoneTexture(headline: string, colour: string) {
+  return paint(256, 448, (c) => {
+    c.fillStyle = '#fffaf0';
+    c.fillRect(0, 0, 256, 448);
+    c.fillStyle = colour;
+    c.fillRect(0, 0, 256, 76);
+    c.fillRect(24, 360, 208, 56);
+    c.fillStyle = '#22272f';
+    c.font = '800 40px "Bricolage Grotesque Variable", sans-serif';
+    let line = '';
+    let y = 138;
+    for (const word of headline.split(' ')) {
+      const longer = line ? `${line} ${word}` : word;
+      if (line && c.measureText(longer).width > 208) {
+        c.fillText(line, 24, y, 208);
+        line = word;
+        y += 46;
+      } else line = longer;
+    }
+    c.fillText(line, 24, y, 208);
+  });
+}
+
 /** A speech bubble that is as wide as its text. */
 export function bubbleTexture(text: string) {
   const canvas = document.createElement('canvas');

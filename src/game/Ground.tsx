@@ -7,7 +7,7 @@ import { live, useCity } from './store';
 import { POND, ROADS_Z, ROAD_HALF, WALK_HALF, backdropTrees, benches, buildings, lamps, trees } from './world';
 
 const LENGTH = 190;
-const CENTRE_Z = 27;
+const CENTRE_Z = 12;
 
 export function Ground() {
   const night = useCity((s) => s.night);
@@ -128,7 +128,7 @@ export function Scenery() {
   const posts = useMemo<Item[]>(() => lamps.map((l) => ({ at: [l.x, 1.7, l.z], scale: [0.14, 3.4, 0.14] })), []);
   const bulbs = useMemo<Item[]>(() => lamps.map((l) => ({ at: [l.x, 3.5, l.z], scale: 0.27 })), []);
   const hedges = useMemo<Item[]>(
-    () => [17.45, 28, 31].map((x) => ({ at: [x, 0.5, -8.4], scale: [2.4, 1, 0.9] })),
+    () => [17.45, 28, 31].map((x) => ({ at: [x, 0.5, -38.4], scale: [2.4, 1, 0.9] })),
     [],
   );
   return (

@@ -11,6 +11,9 @@ importers:
       '@fontsource-variable/bricolage-grotesque':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/carlito':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@react-three/fiber':
         specifier: ^9.8.2
         version: 9.8.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0)
@@ -63,6 +66,9 @@ packages:
 
   '@fontsource-variable/bricolage-grotesque@6.0.0':
     resolution: {integrity: sha512-9A6haun74vEn924iMR46VtYZMO1wtHG3RLl6UK4g1Wd+1PP2ZIYzDz8do2VvQ75+12tywg4o8qHcCMIh9G4NIg==}
+
+  '@fontsource/carlito@6.0.0':
+    resolution: {integrity: sha512-rLR9fzYUw3RGw1jK+q2Y8rXqm6SMehrF1mxiii0fG0xInDlyK2FMnQtvimxC47LZnYRR62pYXVXsmH0RaSy5Yw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -957,6 +963,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/bricolage-grotesque@6.0.0': {}
+
+  '@fontsource/carlito@6.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true

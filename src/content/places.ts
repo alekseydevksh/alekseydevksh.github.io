@@ -1,6 +1,7 @@
-/** All portfolio copy lives here. Both the city and the classic version read it. */
+/** All copy of the city lives here. The CV has its own text in `app/classic/page.tsx`. */
 export type PlaceId = 'station' | 'platform' | 'workshop' | 'arcade' | 'gym' | 'tattoo' | 'post'
-  | 'market' | 'underground' | 'school' | 'bank' | 'shops' | 'control' | 'travel' | 'everhour' | 'cafe';
+  | 'market' | 'underground' | 'school' | 'bank' | 'shops' | 'control' | 'travel' | 'everhour' | 'cafe'
+  | 'team' | 'helpdesk' | 'pension' | 'stores';
 
 export interface Place {
   id: PlaceId;
@@ -23,6 +24,9 @@ export const person = {
     'I have built for the web for 14 years. The part I like most is the layer between design and code.',
   location: 'Warsaw, Poland',
 };
+
+/** Made from the classic page with `pnpm cv`. The path is relative, so it works at any address. */
+export const CV_FILE = 'Aliaksei-Dzeuksh-CV.pdf';
 
 export const links = [
   { label: 'Email', text: 'alekseydevksh@gmail.com', href: 'mailto:alekseydevksh@gmail.com' },
@@ -88,7 +92,7 @@ export const platformTabs = [
 export const industries = [
   { name: 'Travel', where: 'Productive Edge, freelance', text: 'A booking platform for many markets, and tourism clients as a freelancer.', icon: 'M12 2L13.6 9L22 14V16L13.6 13.6L13 18.5L15.5 20.4V22L12 21L8.5 22V20.4L11 18.5L10.4 13.6L2 16V14L10.4 9Z' },
   { name: 'E-commerce', where: 'EffectiveSoft, Abiatec, freelance', text: 'Two award-winning stores, a shop with 200,000+ visitors a month, and stores for small businesses.', icon: 'M5 8H19L20 21H4ZM8.5 8A3.5 3.5 0 0 1 15.5 8H14A2 2 0 0 0 10 8Z' },
-  { name: 'Finance', where: 'EffectiveSoft, Abiatec, freelance', text: 'An investment platform redesign, web applications for banks, and fintech clients as a freelancer.', icon: 'M12 3L21 8V10H3V8ZM5 11H8V18H5ZM10.5 11H13.5V18H10.5ZM16 11H19V18H16ZM3 19H21V21H3Z' },
+  { name: 'Finance', where: 'EffectiveSoft, Abiatec, freelance', text: 'An investment platform redesign, a pension app, web applications for banks, and fintech clients as a freelancer.', icon: 'M12 3L21 8V10H3V8ZM5 11H8V18H5ZM10.5 11H13.5V18H10.5ZM16 11H19V18H16ZM3 19H21V21H3Z' },
   { name: 'Education', where: 'Productive Edge', text: 'I led the frontend of a learning platform MVP that launched in 4 months.', icon: 'M12 4L23 9L12 14L1 9ZM6 12.5L12 15.5L18 12.5V17C15 20 9 20 6 17Z' },
   { name: 'Retail', where: 'Productive Edge', text: 'I started the design system of a store-management app that is used worldwide.', icon: 'M4 4H20L22 10H2ZM4 11H20V21H14V15H10V21H4Z' },
   { name: 'Healthcare', where: 'Abiatec', text: 'Web applications for healthcare clients.', icon: 'M9 3H15V9H21V15H15V21H9V15H3V9H9Z' },
@@ -107,17 +111,17 @@ export const places: Record<PlaceId, Place> = {
     title: 'From Minsk to Warsaw',
     lead: 'The short version of the journey so far.',
     points: [
-      'Productive Edge, Warsaw: senior engineer since 2019, frontend team lead on two projects',
+      'Productive Edge, Warsaw: 8+ client projects since 2019, frontend team lead on two of them',
       'EffectiveSoft, Minsk: 10 major projects and two Project Excellence Awards, 2016 to 2019',
       'Abiatec, Minsk: frontends for 30+ web applications, 2014 to 2016',
     ],
   },
   platform: {
     id: 'platform',
-    sign: 'TRAVEL PLATFORM',
+    sign: 'BOOKING PLATFORM',
     map: 'Platform',
-    title: 'The biggest building in town',
-    lead: 'My latest project: a travel booking platform for many markets.',
+    title: 'Multi-market booking platform',
+    lead: 'My latest and biggest project: a travel booking platform for many markets.',
     points: platformTabs.flatMap((t) => [...t.points]),
   },
   workshop: {
@@ -163,6 +167,7 @@ export const places: Record<PlaceId, Place> = {
     title: 'Send me a letter',
     lead: 'I read everything that arrives here.',
     points: [],
+    links: [{ text: 'Download my CV (PDF)', href: CV_FILE }],
   },
   market: {
     id: 'market',
@@ -202,8 +207,58 @@ export const places: Record<PlaceId, Place> = {
     points: [
       'Led 4 frontend engineers and launched in 4 months',
       'We cut the scope to the core and used ready-made services such as Auth0',
-      'Led a second team of 3, and ran 30+ technical interviews',
+      'Registration, content pages, courses and badges, built on Next.js and Redux',
     ],
+  },
+  team: {
+    id: 'team',
+    sign: 'TEAM HOUSE',
+    map: 'Team',
+    title: 'Two teams led, three juniors grown',
+    lead: 'Good code matters, and so do the people who write it. Help the juniors on the roof grow.',
+    points: [
+      'Frontend team lead twice at Productive Edge: 4 engineers on the education platform, 3 on the support task board. Both have a building on this street',
+      'Code reviews, 1:1s and mentoring on both projects',
+      'Mentored 3 juniors at EffectiveSoft, who moved on to client projects',
+      '30+ technical interviews, and onboarding for new colleagues',
+    ],
+  },
+  helpdesk: {
+    id: 'helpdesk',
+    sign: 'HELP DESK',
+    map: 'Tasks',
+    title: 'Every request finds its owner',
+    lead: 'A Jira-like app for employee support tasks. I led 3 frontend engineers here. Clear the board: drag the tickets, or tap them.',
+    points: [
+      'React and TypeScript with Material UI and drag and drop',
+      'Live notifications through Firebase',
+      'Long forms with Formik and Yup',
+    ],
+  },
+  stores: {
+    id: 'stores',
+    sign: 'STORE MANAGEMENT',
+    map: 'Stores',
+    title: 'One system for stores worldwide',
+    lead: 'In 2020 I started the design system of a store-management app used around the world. Pick one button and give it to every store.',
+    points: [
+      'The design system is still in use today',
+      'React, Redux and TypeScript, with Storybook in a Lerna monorepo',
+      'Unit tests in Jest, end-to-end tests in Puppeteer and Cypress',
+    ],
+  },
+  pension: {
+    id: 'pension',
+    sign: 'PENSION APP',
+    map: 'Pension',
+    title: 'Write once, read on every screen',
+    lead: 'At EffectiveSoft I worked on myPension, a German pension provider: the admin panel, the web app and the mobile app. Publish a text and look at the roof.',
+    points: [
+      'A full admin panel for creating and editing pages: Node.js and Express API with MySQL',
+      'React and Redux on the web, moved over from jQuery',
+      'A React Native app in the App Store and Google Play, filled with content from that panel',
+    ],
+    links: [{ text: 'Open mypension.de', href: 'https://mypension.de/' }],
   },
   bank: {
     id: 'bank',
@@ -273,12 +328,13 @@ export const places: Record<PlaceId, Place> = {
   },
 };
 
-/** Parts of the city. The large map names them, and the classic version uses the same order. */
-export type DistrictId = 'hello' | 'latest' | 'earlier' | 'projects' | 'skills' | 'hobbies';
+/** Parts of the city. The large map names them. */
+export type DistrictId = 'leadership' | 'hello' | 'latest' | 'earlier' | 'projects' | 'skills' | 'hobbies';
 export const districts: { id: DistrictId; name: string; text: string; colour: string; places: PlaceId[] }[] = [
   { id: 'hello', name: 'Start here', text: 'Who I am, how to reach me', colour: '#2c62b8', places: ['station', 'cafe', 'post'] },
   { id: 'latest', name: 'Latest work', text: 'Travel platform, AI workflow', colour: '#b8661a', places: ['platform', 'workshop'] },
-  { id: 'earlier', name: 'Earlier work', text: 'Education, investments, stores', colour: '#a03a4c', places: ['school', 'bank', 'shops'] },
+  { id: 'leadership', name: 'Leadership', text: 'Two teams, mentoring, hiring', colour: '#8d3f6d', places: ['team', 'school', 'helpdesk'] },
+  { id: 'earlier', name: 'Earlier work', text: 'Store management, pensions, investments, online shops', colour: '#a03a4c', places: ['stores', 'pension', 'bank', 'shops'] },
   { id: 'projects', name: 'Projects', text: 'My own and freelance', colour: '#6d45a8', places: ['market', 'control', 'everhour'] },
   { id: 'skills', name: 'Skills', text: 'Frontend and what runs below', colour: '#1f6f78', places: ['arcade', 'underground'] },
   { id: 'hobbies', name: 'Hobbies', text: 'Training, tattoos, travel', colour: '#3f7a2a', places: ['gym', 'tattoo', 'travel'] },

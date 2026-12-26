@@ -14,18 +14,22 @@ export interface BuildingData extends Rect {
 }
 
 export const PLAYER_RADIUS = 0.42;
-export const BOUNDS = { minX: -33, maxX: 33, minZ: -7, maxZ: 63 };
+export const BOUNDS = { minX: -33, maxX: 33, minZ: -37, maxZ: 63 };
 export const SPAWN: Point = { x: 12.3, z: 20.6 };
-export const ROADS_Z = [0, 24, 54];
+export const ROADS_Z = [-30, 0, 24, 54];
 export const ROAD_HALF = 3;
 export const WALK_HALF = 5.6;
 
 export const buildings: BuildingData[] = [
-  { id: 'shops', x: -28.6, z: -10.4, w: 7.8, d: 8, h: 4.4, wall: '#e3bfb4', trim: '#a8437a', place: 'shops' },
-  { id: 'bank', x: -19.6, z: -10.4, w: 7.4, d: 8, h: 4, wall: '#dcdcd6', trim: '#3f6f6a', place: 'bank' },
-  { id: 'school', x: -10.6, z: -10.4, w: 7.6, d: 8, h: 4.6, wall: '#e0c9a6', trim: '#b8452f', place: 'school' },
-  { id: 'arcade', x: 11.8, z: -10.4, w: 8, d: 8, h: 4.8, wall: '#c3bdd6', trim: '#8f4a86', place: 'arcade' },
-  { id: 'underground', x: 22.6, z: -10.4, w: 7, d: 8, h: 3.8, wall: '#a9b6c6', trim: '#27568f', place: 'underground' },
+  { id: 'team', x: -28, z: -40.4, w: 8.4, d: 8, h: 4.2, wall: '#dcc6d2', trim: '#8d3f6d', place: 'team' },
+  { id: 'school', x: -18.6, z: -40.4, w: 7.6, d: 8, h: 4.6, wall: '#e0c9a6', trim: '#b8452f', place: 'school' },
+  { id: 'helpdesk', x: -9.8, z: -40.4, w: 7, d: 8, h: 3.8, wall: '#c9cde0', trim: '#5b6bc0', place: 'helpdesk' },
+  { id: 'arcade', x: 11.8, z: -40.4, w: 8, d: 8, h: 4.8, wall: '#c3bdd6', trim: '#8f4a86', place: 'arcade' },
+  { id: 'underground', x: 22.6, z: -40.4, w: 7, d: 8, h: 3.8, wall: '#a9b6c6', trim: '#27568f', place: 'underground' },
+  { id: 'shops', x: -25, z: -10.4, w: 7.8, d: 8, h: 4.4, wall: '#e3bfb4', trim: '#a8437a', place: 'shops' },
+  { id: 'bank', x: -12.6, z: -10.4, w: 7.4, d: 8, h: 4, wall: '#dcdcd6', trim: '#3f6f6a', place: 'bank' },
+  { id: 'pension', x: 12.6, z: -10.4, w: 7.6, d: 8, h: 4.2, wall: '#ecd9c0', trim: '#d2622c', place: 'pension' },
+  { id: 'stores', x: 24.6, z: -10.4, w: 9, d: 8, h: 4, wall: '#c8dcd6', trim: '#2f8a7c', place: 'stores' },
   { id: 'workshop', x: -27.4, z: 14.6, w: 11, d: 6.6, h: 4.8, wall: '#b9c3c9', trim: '#7a4fb0', place: 'workshop' },
   { id: 'platform', x: -13.2, z: 14.6, w: 13, d: 6.6, h: 14.4, wall: '#c9b493', trim: '#d98f2b', place: 'platform' },
   { id: 'station', x: 12.3, z: 14.6, w: 11, d: 6.6, h: 4.6, wall: '#d6bfa5', trim: '#2c62b8', place: 'station' },
@@ -41,8 +45,10 @@ export const buildings: BuildingData[] = [
 
 /** One block of the city per district. They are drawn on the large map only, nothing marks them on the ground. */
 export const districtAreas: Record<DistrictId, Rect> = {
-  earlier: { x: -19.9, z: -12.5, w: 28.2, d: 18 },
-  skills: { x: 19.9, z: -12.5, w: 28.2, d: 18 },
+  leadership: { x: -19.9, z: -42.5, w: 28.2, d: 18 },
+  skills: { x: 19.9, z: -42.5, w: 28.2, d: 18 },
+  // This one takes both sides of its street.
+  earlier: { x: 0, z: -12.5, w: 68, d: 18 },
   latest: { x: -19.9, z: 11.9, w: 28.2, d: 14 },
   hello: { x: 19.9, z: 11.9, w: 28.2, d: 14 },
   projects: { x: -19.9, z: 39.4, w: 28.2, d: 18.6 },
@@ -51,16 +57,17 @@ export const districtAreas: Record<DistrictId, Rect> = {
 
 /** The district the player is in, or next to while walking down its street. */
 export function districtAt(p: Point): DistrictId {
-  const row = p.z < 5.6 ? 0 : p.z < 29.6 ? 1 : 2;
-  return ([['earlier', 'skills'], ['latest', 'hello'], ['projects', 'hobbies']] as const)[row][p.x < 0 ? 0 : 1];
+  const row = p.z < -24.4 ? 0 : p.z < 5.6 ? 1 : p.z < 29.6 ? 2 : 3;
+  return ([['leadership', 'skills'], ['earlier', 'earlier'], ['latest', 'hello'], ['projects', 'hobbies']] as const)[row][p.x < 0 ? 0 : 1];
 }
 
 /** Places whose roof reacts to the game inside, so the camera tilts up at their door. */
-export const roofShows: PlaceId[] = ['shops', 'bank', 'school', 'market', 'control', 'underground', 'travel', 'everhour', 'cafe'];
+export const roofShows: PlaceId[] = ['shops', 'bank', 'school', 'market', 'control', 'underground', 'travel', 'everhour', 'cafe', 'team', 'helpdesk', 'pension', 'stores'];
 
 export const POND: Rect = { x: -17, z: 34, w: 8, d: 4.4 };
 
 export const trees: Point[] = [
+  { x: -29, z: -19.5 }, { x: -20, z: -18.6 }, { x: -9, z: -19.6 }, { x: 9, z: -18.8 }, { x: 18.5, z: -19.6 }, { x: 28, z: -18.8 },
   { x: -30, z: 8 }, { x: -22, z: 7.6 }, { x: -9, z: 8.2 }, { x: 8.5, z: 7.8 }, { x: 21, z: 8.2 }, { x: 30, z: 7.6 },
   { x: -29, z: 32 }, { x: -24, z: 36 }, { x: -10.5, z: 32 }, { x: -9, z: 37 }, { x: 9, z: 32 }, { x: 13, z: 36.4 },
   { x: 19, z: 32.4 }, { x: 25, z: 35.6 }, { x: 30.5, z: 31.6 },
@@ -69,11 +76,12 @@ export const trees: Point[] = [
 /** Trees outside the walkable area: they only hide the edge of the world. */
 export const backdropTrees: Point[] = Array.from({ length: 34 }, (_, i) => ({
   x: -66 + i * 4 + ((i * 7) % 3),
-  z: -19 - ((i * 5) % 7),
+  z: -49 - ((i * 5) % 7),
 })).filter((t) => Math.abs(t.x) > 6.5);
 
 const lampRows: [number, number[]][] = [
-  [-4.9, [-24.1, -15.1, -6.4, 6.4, 17.4, 28.4]],
+  [-34.9, [-23.1, -14.05, -6.2, 6.4, 17.4, 28.4]],
+  [-4.9, [-31, -18.7, -6.4, 6.4, 18.2, 31]],
   [19.4, [-31.2, -20.8, -6.2, 6.3, 17.8, 27.6]],
   [49.4, [-25, -17.7, -6.4, 6.4, 15.8, 23.7]],
 ];
@@ -105,6 +113,8 @@ export const rides: (Point & { kind: RideKind; turn: number })[] = [
   { kind: 'scooter', x: -28, z: 27.9, turn: 1.4 },
   { kind: 'skateboard', x: -6.6, z: -3.7, turn: 1.8 },
   { kind: 'scooter', x: 17.4, z: 4.4, turn: 1.3 },
+  { kind: 'skateboard', x: 4.4, z: -10, turn: 0.2 },
+  { kind: 'scooter', x: -13.8, z: -33.7, turn: 1.5 },
   { kind: 'skateboard', x: 4.4, z: 38, turn: 0.2 },
   { kind: 'skateboard', x: -16.6, z: 50.3, turn: 1.4 },
   { kind: 'scooter', x: 25, z: 50.3, turn: 1.7 },

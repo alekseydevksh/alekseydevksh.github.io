@@ -84,6 +84,20 @@ export const GOOD_LOAD = 2.5;
 export const loadTime = (done: FixId[]) =>
   Math.round((5.8 - fixes.reduce((sum, f) => sum + (done.includes(f.id) ? f.saves : 0), 0)) * 10) / 10;
 
+// ── Team house: help a junior engineer grow ──
+export const mentoring = [
+  { ask: 'A junior joins the team. What do they get first?', good: 'A practice task and a review', bad: 'The release, due on Friday', wrong: 'Too much, too early. Nobody learns while drowning.' },
+  { ask: 'Their first pull request needs a lot of work.', good: 'Explain what matters most', bad: 'Rewrite it myself tonight', wrong: 'The code is fine now, but only you learned something.' },
+  { ask: 'Three months later the reviews are short.', good: 'Hand over a client project', bad: 'Give more practice tasks', wrong: 'They are ready. Now you are the one holding them back.' },
+] as const;
+
+// ── Pension app: the text before anybody publishes ──
+export const FIRST_HEADLINE = 'Start small, start today';
+
+// ── Help desk: tickets on the board ──
+export const columns = ['To do', 'Doing', 'Done'] as const;
+export const tickets = ['Laptop will not start', 'New badge', 'Access to the wiki', 'Second screen'];
+
 // ── Everhour: stop the clock after exactly one hour ──
 const HOUR_MS = 6000;
 export const minutesAt = (ms: number) => (ms / HOUR_MS) * 60;

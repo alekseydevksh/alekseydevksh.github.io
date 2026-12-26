@@ -4,7 +4,7 @@ import { districts, placeOrder, places } from '@/content/places';
 import { live, useCity } from '@/game/store';
 import { POND, ROADS_Z, ROAD_HALF, WALK_HALF, buildings, districtAreas, districtAt, doors, trees } from '@/game/world';
 
-const CITY = { x: -35, z: -22.5, w: 70, h: 86.5 };
+const CITY = { x: -35, z: -52.5, w: 70, h: 116.5 };
 /** The small map shows the part around the player, the large one shows everything. */
 const NEAR = { w: 46, h: 36 };
 const EDGE = 1.9;

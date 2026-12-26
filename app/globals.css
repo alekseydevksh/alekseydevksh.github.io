@@ -49,7 +49,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hud-top > * { pointer-events: auto; }
 .plate { background: var(--paper); border: 3px solid var(--ink); border-radius: 0.6rem; padding: 0.45rem 0.85rem; font-size: 0.95rem; }
 .plate strong { display: block; line-height: 1.25; }
-.switches { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+.switches { display: flex; gap: 0.7rem; }
+.hud-top .switches .sign { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; padding: 0; }
+.switches svg { width: 2rem; height: 2rem; }
 .hud-top .sign { padding: 0.5rem 0.9rem; font-size: 0.95rem; }
 .prompt { position: absolute; left: 50%; bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1rem)); translate: -50% 0; display: flex; gap: 0.8rem; white-space: nowrap; }
 .prompt kbd { font: inherit; margin-left: 0.6rem; padding: 0.05rem 0.45rem; border: 2px solid var(--ink); border-radius: 0.3rem; background: var(--paper); }
@@ -88,20 +90,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .contacts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
 .contacts a { color: inherit; font-weight: 650; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 
-.classic { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
-html:has(.classic) { background: var(--paper); }
-.classic h1 { margin-top: 3rem; font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1; letter-spacing: -0.03em; }
-.classic-role { margin: 0.8rem 0 1.4rem; font-weight: 650; }
-.classic section { margin-top: 2.6rem; }
-.classic h3 { margin: 1.4rem 0 0.4rem; font-size: 1.2rem; line-height: 1.25; }
-.classic h2 { font-size: 1.7rem; line-height: 1.2; margin-bottom: 0.7rem; }
-.classic ul:not(.contacts) { padding-left: 1.1rem; display: grid; gap: 0.4rem; }
-
 /* City map: bottom left, like in a game. On touch screens the joystick lives there, so the map moves up. */
 .map { position: absolute; left: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); width: 17rem; padding: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 0.8rem; background: var(--paper); text-align: left; }
 .map svg { display: block; width: 100%; }
 .map span { display: block; padding: 0.3rem 0.7rem; border-top: 3px solid var(--ink); font-size: 0.9rem; font-weight: 650; }
-.map.large { width: min(46rem, calc(100% - 2rem), calc((100dvh - 9rem) * 0.8)); z-index: 2; }
+.map.large { width: min(46rem, calc(100% - 2rem), calc((100dvh - 9rem) * 0.6)); z-index: 2; }
 .map-name { font-size: 2.2px; font-weight: 750; text-anchor: middle; fill: #fffaf0; stroke: rgb(20 24 32 / 0.65); stroke-width: 0.5px; paint-order: stroke; }
 @media (pointer: coarse) {
   .map { bottom: auto; top: calc(max(1rem, env(safe-area-inset-top)) + 4.9rem); width: 9.5rem; }
@@ -249,3 +242,57 @@ html:has(.classic) { background: var(--paper); }
 @keyframes pour { from { opacity: 0; } }
 .hour div { display: grid; gap: 1rem; justify-items: start; }
 @media (max-width: 460px) { .served, .hour { grid-template-columns: 6rem 1fr; } }
+
+/* Team house, help desk, pension, stores */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.steps i { height: 0.7rem; border: 2px solid var(--ink); border-radius: 0.3rem; background: #fff; }
+.steps .done { background: var(--accent); }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.column { display: flex; flex-direction: column; gap: 0.5rem; min-height: 14.5rem; padding: 0.5rem; border-radius: 0.5rem; background: #d8dee3; }
+.column.over { background: #c3ccd4; }
+.column button { padding: 0.55rem 0.5rem; border: 2px solid var(--ink); border-radius: 0.4rem; background: #fff; font-size: 0.9rem; font-weight: 650; line-height: 1.2; text-align: left; cursor: grab; }
+.column:last-child button { background: #cfe8d4; }
+.publish { display: grid; gap: 0.5rem; }
+.publish label { font-weight: 650; }
+.publish input { width: 100%; min-height: 2.9rem; padding: 0.4rem 0.8rem; border: 3px solid var(--ink); border-radius: 0.5rem; background: #fff; color: inherit; font: inherit; }
+.screens { display: flex; align-items: flex-end; justify-content: center; gap: 1.2rem; }
+.screens div { display: flex; flex-direction: column; overflow: hidden; border: 3px solid var(--ink); border-radius: 0.5rem; background: #fff; font-weight: 750; line-height: 1.15; overflow-wrap: anywhere; }
+.screens div::before { content: ''; height: 0.9rem; flex: none; background: var(--accent); }
+.screens span { padding: 0.7rem; }
+.screens .web { flex: 1; max-width: 16rem; min-height: 7.5rem; font-size: 1.25rem; }
+.screens .phone { width: 6.2rem; min-height: 9.5rem; border-width: 4px; border-radius: 0.9rem; font-size: 0.95rem; }
+.branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.branch { display: grid; justify-items: center; align-content: space-between; gap: 0.6rem; min-height: 5.4rem; padding: 0.6rem 0.3rem; border-radius: 0.5rem; background: #fff; font-size: 0.85rem; }
+.branch b { padding: 0.35rem 0.8rem; background: var(--look); color: #fff; font-size: 0.95rem; }
+
+/* Classic version: the CV as an A4 page. Print sizes are the ones of the original document. */
+html:has(.cv-page) { background: #e4e0d8; }
+.cv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; max-width: 210mm; margin: 0 auto; padding: 1rem 1.25rem; }
+.cv-bar .sign { text-decoration: none; }
+.cv { max-width: 210mm; margin: 0 auto 3rem; padding: 12mm 10mm; background: #fff; color: #000; font: 11pt/1.25 Carlito, Calibri, sans-serif; }
+.cv a { color: #1155cc; text-underline-offset: 0.1em; }
+.cv h1 { font-size: 16pt; line-height: 1.2; }
+.cv h2 { margin: 11pt 0 7pt; padding-bottom: 2pt; border-bottom: 1px solid #888; font-size: 12pt; line-height: 1.2; }
+.cv h3, .cv h4 { margin: 0; font-size: inherit; line-height: inherit; }
+.cv h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: 8pt; font-weight: 400; }
+.cv h2 + h3 { margin-top: 0; }
+.cv h4 { margin: 5pt 0 4pt 3.5mm; }
+.cv .headline { margin: 4pt 0; font-size: 11.4pt; font-weight: 700; }
+.cv .about { margin: 3pt 0; font-style: italic; }
+.cv .stack { margin: 4pt 0 0 3.5mm; font-style: italic; }
+.cv ul { margin: 3pt 0 0; padding-left: 8.4mm; }
+.cv li { padding-left: 0; }
+.cv .consent { margin-top: 10pt; color: #666; font-size: 8.5pt; font-style: italic; }
+@media (max-width: 700px) { .cv { padding: 1.5rem 1.1rem; font-size: 1rem; line-height: 1.4; } .cv ul { padding-left: 1.2rem; } .cv li + li { margin-top: 0.3rem; } .cv h4, .cv .stack { margin-left: 0; } }
+@page { size: A4; margin: 11mm 10mm 9mm; }
+@media print {
+  html:has(.cv-page) { background: #fff; }
+  .cv-bar { display: none; }
+  .cv { max-width: none; margin: 0; padding: 0; font-size: 10pt; line-height: 1.22; }
+  .cv h1 { font-size: 15pt; }
+  .cv .headline { margin: 2pt 0; font-size: 11pt; }
+  .cv h2 { margin: 9pt 0 5pt; font-size: 11.5pt; }
+  .cv h3 { margin-top: 6pt; }
+  .cv h2, .cv h3, .cv h4, .cv .about { break-after: avoid; }
+  .cv li { break-inside: avoid; }
+}
