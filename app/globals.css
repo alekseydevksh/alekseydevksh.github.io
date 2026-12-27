@@ -94,8 +94,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .map { position: absolute; left: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); width: 17rem; padding: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 0.8rem; background: var(--paper); text-align: left; }
 .map svg { display: block; width: 100%; }
 .map span { display: block; padding: 0.3rem 0.7rem; border-top: 3px solid var(--ink); font-size: 0.9rem; font-weight: 650; }
-.map.large { width: min(46rem, calc(100% - 2rem), calc((100dvh - 9rem) * 0.6)); z-index: 2; }
-.map-name { font-size: 2.2px; font-weight: 750; text-anchor: middle; fill: #fffaf0; stroke: rgb(20 24 32 / 0.65); stroke-width: 0.5px; paint-order: stroke; }
+.map.large { width: min(46rem, calc(100% - 2rem), calc((100dvh - 9rem) * 0.86)); z-index: 2; }
+.map-name { font-size: 1.85px; font-weight: 750; text-anchor: middle; fill: #fffaf0; stroke: rgb(20 24 32 / 0.65); stroke-width: 0.5px; paint-order: stroke; }
 @media (pointer: coarse) {
   .map { bottom: auto; top: calc(max(1rem, env(safe-area-inset-top)) + 4.9rem); width: 9.5rem; }
   /* A card needs the room more than the map does. */
@@ -191,7 +191,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .coins .later { opacity: 0; translate: 0 -3rem; }
 
 /* Shops */
-.windows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.windows { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .window { position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 0.6rem; background: #fff; }
 .window > strong { position: relative; z-index: 2; width: 100%; padding: 0.3rem; background: var(--ink); color: var(--paper); }
 .show { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; flex: 1; min-height: 11.5rem; padding: 0.7rem 0.4rem; font-size: 0.85rem; line-height: 1.25; }
@@ -234,14 +234,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .map span b { margin-right: 0.5rem; }
 
 /* Café and Everhour */
-.served, .hour { grid-template-columns: 9rem 1fr; align-items: center; gap: 1.1rem; }
-.served { display: grid; min-height: 9rem; }
-.served small { color: var(--soft); font-size: 0.9rem; }
-.served .art { animation: pour 0.5s ease-out; }
+.hour { grid-template-columns: 9rem 1fr; align-items: center; gap: 1.1rem; }
 .stamps button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-@keyframes pour { from { opacity: 0; } }
 .hour div { display: grid; gap: 1rem; justify-items: start; }
-@media (max-width: 460px) { .served, .hour { grid-template-columns: 6rem 1fr; } }
+@media (max-width: 460px) { .hour { grid-template-columns: 6rem 1fr; } }
 
 /* Team house, help desk, pension, stores */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
@@ -264,6 +260,65 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
 .branch { display: grid; justify-items: center; align-content: space-between; gap: 0.6rem; min-height: 5.4rem; padding: 0.6rem 0.3rem; border-radius: 0.5rem; background: #fff; font-size: 0.85rem; }
 .branch b { padding: 0.35rem 0.8rem; background: var(--look); color: #fff; font-size: 0.95rem; }
+
+/* Controls: bottom right, across from the map. */
+.controls { position: absolute; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); padding: 0.8rem 1rem; }
+.controls dl { display: grid; gap: 0.45rem; margin: 0; }
+.controls dl div { display: grid; grid-template-columns: 7.4rem auto; align-items: center; gap: 0.7rem; }
+.controls dt { display: flex; gap: 0.2rem; }
+.controls dd { margin: 0; line-height: 1.25; }
+.controls kbd { min-width: 1.7rem; padding: 0.05rem 0.4rem; border: 2px solid var(--ink); border-radius: 0.35rem; background: #fff; box-shadow: 0 2px 0 var(--ink); font: inherit; font-weight: 750; text-align: center; }
+@media (max-width: 1100px) { .controls { bottom: 7rem; } }
+@media (pointer: coarse) { .controls { top: calc(max(1rem, env(safe-area-inset-top)) + 4.9rem); right: 1rem; left: 1rem; bottom: auto; z-index: 2; } .hud-top { gap: 0.5rem; } .switches { gap: 0.4rem; } }
+
+/* Start screen and cards */
+.start .known { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; padding: 0; list-style: none; }
+.known li { padding: 0.12rem 0.6rem; border-radius: 0.35rem; font-size: 0.92rem; font-weight: 650; }
+.known li:not(:last-child) { background: var(--board); color: #fff; }
+.card hgroup { display: grid; gap: 0.5rem; }
+.card hgroup p { color: var(--soft); font-weight: 650; line-height: 1.35; }
+.card ul.built { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
+.built li { padding: 0.1rem 0.55rem; border: 2px solid var(--ink); border-radius: 0.35rem; font-size: 0.88rem; font-weight: 650; }
+
+/* One-minute tour */
+.tour { position: absolute; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); translate: -50% 0; width: min(36rem, calc(100% - 2rem)); display: grid; gap: 0.8rem; padding: 1rem 1.2rem; }
+.tour h2 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.01em; }
+.tour p { margin-top: 0.3rem; min-height: 4.5em; }
+.tour-steps { display: grid; grid-auto-flow: column; gap: 0.3rem; }
+.tour-steps i { height: 0.45rem; border-radius: 0.2rem; background: var(--line); }
+.tour-steps .done { background: var(--ink); }
+.tour .row { align-items: center; }
+.tour a.sign { text-decoration: none; }
+.sign[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+.plain { min-height: 2.6rem; padding: 0 0.4rem; border: 0; background: none; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 1200px) { .touring .map { display: none; } }
+
+/* Company buildings */
+.projects { scroll-margin-top: 0.8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.6rem, 1fr)); gap: 0.5rem; }
+.projects button { min-height: 2.9rem; padding: 0.3rem 0.5rem; border: 3px solid var(--ink); border-radius: 0.5rem; background: var(--board); color: #fff; font-weight: 750; line-height: 1.15; }
+.projects button[aria-pressed='true'] { background: var(--ink); }
+.project { display: grid; gap: 1.1rem; padding-top: 1.1rem; border-top: 3px solid var(--ink); }
+.project h3 { margin: 0; font-size: 1.4rem; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+
+/* Industries */
+.boards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.boards button { display: grid; justify-items: center; align-content: center; gap: 0.3rem; min-height: 5rem; padding: 0.5rem 0.2rem; border: 3px solid var(--ink); border-radius: 0.5rem; background: var(--board); color: #fff; font-size: 0.82rem; font-weight: 700; line-height: 1.1; }
+.boards button[aria-pressed='true'] { background: #fff; color: var(--board); }
+.boards svg { width: 1.9rem; }
+.told { min-height: 4.5rem; }
+.told small { color: var(--soft); font-size: 0.9rem; }
+@media (max-width: 460px) { .boards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .boards button { font-size: 0.7rem; } }
+
+/* AI lab */
+.line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.line li { padding: 0.45rem 0.3rem; border: 3px solid var(--ink); border-radius: 0.5rem; background: #fff; font-weight: 700; line-height: 1.15; text-align: center; }
+.line span { display: block; font-size: 0.8rem; font-weight: 500; }
+.line .now { background: var(--go); }
+.line .done { background: #cfe8d4; }
+.days { display: grid; gap: 0.35rem; padding-top: 0.9rem; border-top: 2px solid var(--line); }
+.days p { display: grid; grid-template-columns: 10.5rem 1fr 2.8rem; align-items: center; gap: 0.6rem; font-size: 0.92rem; }
+.days i { height: 1rem; border-radius: 0 0.25rem 0.25rem 0; background: var(--accent); }
+@media (max-width: 460px) { .days p { grid-template-columns: 6.5rem 1fr 2.6rem; line-height: 1.2; } }
 
 /* Classic version: the CV as an A4 page. Print sizes are the ones of the original document. */
 html:has(.cv-page) { background: #e4e0d8; }

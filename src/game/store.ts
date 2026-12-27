@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import type { InkId } from '@/content/ink';
-import type { PlaceId } from '@/content/places';
+import type { CompanyId, PlaceId, ProjectId } from '@/content/places';
 import type { Exercise } from './lifts';
 import { fixes, type FixId } from './puzzles';
-import { SPAWN, rides, type Point } from './world';
+import { SPAWN, rides, tourPaths, type Point } from './world';
 
 export const tokens = [
   { name: 'Brick', value: '#cf4a2c' },
@@ -25,6 +25,8 @@ interface CityState {
   muted: boolean;
   open: PlaceId | null;
   visited: PlaceId[];
+  /** The project chosen in each company building. */
+  picked: Partial<Record<CompanyId, ProjectId>>;
   /** Which floors of the platform already run on the new stack. */
   floors: boolean[];
   inked: InkId[];
@@ -46,12 +48,23 @@ interface CityState {
   storeButton: string | null;
   /** The junior engineers are ready for client work. */
   mentored: boolean;
+  /** The AI line delivered a reviewed component. */
+  shipped: boolean;
+  /** The billboard picked in the industries building, by index. */
+  industry: number | null;
   fixed: FixId[];
   /** Countries stamped at the airport. */
   stamped: string[];
   exercise: Exercise;
   plates: number;
+  /** Stop of the one-minute tour, and whether the player is still on the way there. */
+  tour: number | null;
+  moving: boolean;
   start: () => void;
+  startTour: () => void;
+  nextStop: () => void;
+  arrive: () => void;
+  endTour: () => void;
   toggleNight: () => void;
   setAccent: (accent: string) => void;
   setNear: (near: PlaceId | null) => void;
@@ -61,10 +74,11 @@ interface CityState {
   toggleSound: () => void;
   enter: () => void;
   close: () => void;
+  pick: (company: CompanyId, project: ProjectId) => void;
   migrate: (floor: number) => void;
   finishInk: (id: InkId) => void;
   toggleStall: (stall: number) => void;
-  set: (change: Partial<Pick<CityState, 'piped' | 'launched' | 'released' | 'tracked' | 'headline' | 'storeButton' | 'mentored'>>) => void;
+  set: (change: Partial<Pick<CityState, 'piped' | 'launched' | 'released' | 'tracked' | 'headline' | 'storeButton' | 'mentored' | 'shipped' | 'industry'>>) => void;
   moveTicket: (ticket: number, column: number) => void;
   toggleFix: (id: FixId) => void;
   stamp: (country: string) => void;
@@ -86,6 +100,7 @@ export const useCity = create<CityState>((set) => ({
   muted: savedMute(),
   open: null,
   visited: [],
+  picked: {},
   floors: Array(FLOORS).fill(false),
   inked: [],
   broken: [false, false, false],
@@ -97,11 +112,23 @@ export const useCity = create<CityState>((set) => ({
   headline: null,
   storeButton: null,
   mentored: false,
+  shipped: false,
+  industry: null,
   fixed: [],
   stamped: [],
   exercise: 'snatch',
   plates: 1,
+  tour: null,
+  moving: false,
   start: () => set({ started: true }),
+  startTour: () => { live.way = [...tourPaths[0]]; set({ started: true, tour: 0, moving: true }); },
+  nextStop: () => set((s) => {
+    if (s.tour === null || s.tour + 1 >= tourPaths.length) return s;
+    live.way = [...tourPaths[s.tour + 1]];
+    return { tour: s.tour + 1, moving: true, open: null };
+  }),
+  arrive: () => set({ moving: false, ride: null }),
+  endTour: () => { live.way = []; set({ tour: null, moving: false }); },
   toggleNight: () => set((s) => ({ night: !s.night })),
   setAccent: (accent) => set({ accent }),
   setNear: (near) => set((s) => (s.near === near ? s : { near })),
@@ -119,6 +146,7 @@ export const useCity = create<CityState>((set) => ({
         : s,
     ),
   close: () => set({ open: null }),
+  pick: (company, project) => set((s) => ({ picked: { ...s.picked, [company]: project } })),
   migrate: (floor) => set((s) => ({ floors: s.floors.map((done, i) => done || i === floor) })),
   finishInk: (id) => set((s) => (s.inked.includes(id) ? s : { inked: [...s.inked, id] })),
   toggleStall: (stall) => set((s) => ({ broken: s.broken.map((down, i) => (i === stall ? !down : down)) })),
@@ -144,6 +172,8 @@ export const live = {
   speed: 0,
   target: null as Point | null,
   stick: { x: 0, z: 0 },
+  /** What is left of the way to the next stop of the tour. */
+  way: [] as Point[],
   keys: new Set<string>(),
   /** The rep being lifted in the gym. `at` is a performance.now() timestamp. */
   rep: null as { at: number; good: boolean } | null,

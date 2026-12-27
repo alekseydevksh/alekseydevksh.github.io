@@ -4,9 +4,10 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { MathUtils, PerspectiveCamera, Vector3, type DirectionalLight, type Group } from 'three';
 import { Character, heroLook } from './Character';
 import { GYM } from './Gym';
+import { companies, type CompanyId } from '@/content/places';
 import { play, rollWheels } from './sound';
 import { live, useCity } from './store';
-import { ROAD_HALF, ROADS_Z, doorNear, rides, roofShows, step } from './world';
+import { PODIUM, ROAD_HALF, ROADS_Z, TOWER, buildings, doorNear, rides, roofShows, step } from './world';
 
 const SPEED = 5.4;
 const RIDE_SPEED = { skateboard: 2, scooter: 2.2 };
@@ -17,11 +18,13 @@ function useKeyboard() {
   useEffect(() => {
     // Physical key codes, so WASD also works on a Cyrillic layout.
     const down = (e: KeyboardEvent) => {
-      const { started, open, enter, hop } = useCity.getState();
+      const { started, open, tour, moving, enter, hop, endTour } = useCity.getState();
       if (!started || open || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.code === 'KeyE') return enter();
+      if (e.code === 'KeyE') return moving ? undefined : enter();
       if (e.code === 'KeyF' && !e.repeat) return hop();
       if (e.code.startsWith('Arrow')) e.preventDefault();
+      // Whoever wants to walk takes over from the tour.
+      if (tour !== null && /^(Arrow|Key[WASD]$)/.test(e.code)) endTour();
       live.keys.add(e.code);
     };
     const up = (e: KeyboardEvent) => live.keys.delete(e.code);
@@ -47,13 +50,23 @@ export function Player() {
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
-    const { started, open, ride, setNear, setNearRide } = useCity.getState();
+    const { started, open, ride, moving: touring, arrive, setNear, setNearRide } = useCity.getState();
     let x = 0;
     let z = 0;
+    let ease = 1;
     if (started && !open) {
       x = axis(['KeyA', 'ArrowLeft'], ['KeyD', 'ArrowRight']) + live.stick.x;
       z = axis(['KeyW', 'ArrowUp'], ['KeyS', 'ArrowDown']) + live.stick.z;
-      if (x || z) live.target = null;
+      if (touring && live.way.length) {
+        live.target = null;
+        x = live.way[0].x - live.pos.x;
+        z = live.way[0].z - live.pos.z;
+        const left = Math.hypot(x, z);
+        const last = live.way.length === 1;
+        if (last) ease = MathUtils.clamp(left / 2.5, 0.2, 1);
+        if (left < (last ? 0.25 : 0.7)) live.way.shift();
+        if (!live.way.length) { x = z = 0; live.velocity = { x: 0, z: 0 }; live.heading = 0; arrive(); }
+      } else if (x || z) live.target = null;
       else if (live.target) {
         x = live.target.x - live.pos.x;
         z = live.target.z - live.pos.z;
@@ -64,12 +77,12 @@ export function Player() {
       live.keys.clear();
     }
     const length = Math.hypot(x, z);
-    const power = live.target ? 1 : Math.min(length, 1);
+    const power = touring ? ease : live.target ? 1 : Math.min(length, 1);
     const kind = ride === null ? null : rides[ride].kind;
     const top = SPEED * power * (kind ? RIDE_SPEED[kind] : 1);
     // Wheels gather speed and glide on, feet start and stop at once.
     const v = live.velocity;
-    const grip = !kind ? 60 : live.target ? 9 : 3.6;
+    const grip = !kind ? 60 : live.target || touring ? 9 : 3.6;
     v.x = MathUtils.damp(v.x, length > 0.05 ? (x / length) * top : 0, grip, dt);
     v.z = MathUtils.damp(v.z, length > 0.05 ? (z / length) * top : 0, grip, dt);
     const speed = Math.hypot(v.x, v.z);
@@ -94,8 +107,10 @@ export function Player() {
         if (gap < best) { best = gap; closest = i; }
       });
     }
-    setNearRide(closest);
-    setNear(started ? doorNear(live.pos) : null);
+    // On the tour the player takes the first board on the way, and doors stay quiet until the stop.
+    if (touring && closest !== null && live.way.length) useCity.setState({ ride: closest });
+    setNearRide(touring ? null : closest);
+    setNear(started && !useCity.getState().moving ? doorNear(live.pos) : null);
 
     const g = ref.current!;
     const onRoad = Math.abs(live.pos.x) < ROAD_HALF || ROADS_Z.some((r) => Math.abs(live.pos.z - r) < ROAD_HALF);
@@ -128,20 +143,31 @@ export function CameraRig() {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
 
   useFrame(({ size }, dt) => {
-    const { started, open, near } = useCity.getState();
+    const { started, open, near, picked, tour } = useCity.getState();
     const { x, z } = live.pos;
     const portrait = size.width < size.height;
     if (open === 'gym') {
       wantedPos.set(GYM.x + (portrait ? 0.6 : 1.9), 2, GYM.z + (portrait ? 8.6 : 6.8));
       wantedLook.set(GYM.x, portrait ? 0.35 : 0.98, GYM.z);
-    } else if (started && near === 'platform') {
-      // Step back and look up: the tower does not fit into the usual view.
-      const k = portrait ? 1.35 : 1;
-      // With the card open, move the tower into the free part of the screen.
-      const aside = open && size.width > 1000 ? 4.2 : 0;
+    } else if (started && near && near in companies) {
+      // Step back to read the billboards and see the roof. With the card open, look at the part it talks about.
+      const k = portrait ? 1.3 : 1;
+      const home = buildings.find((b) => b.place === near)!;
+      const big = near === 'productive';
+      const project = open ? picked[near as CompanyId] ?? companies[near as CompanyId].projects[0] : null;
+      const tower = project === 'platform';
+      const part = big && open ? (tower ? TOWER.x : PODIUM.x) : 0;
+      const aside = open && size.width > 1000 ? 5 : 0;
       const under = open && portrait ? 6 : 0;
-      wantedPos.set(x + aside, 13 * k, z + 24 * k);
-      wantedLook.set(x + aside, 6 - under, z - 5);
+      const at = (open ? home.x + part : (x + home.x) / 2) + aside;
+      const far = tower ? 25 : big && !open ? 26 : 21;
+      wantedPos.set(at, 13.5 * k, z + far * k);
+      wantedLook.set(at, (tower ? 6.4 : 4.9) - under, z - 4);
+    } else if (started && near === 'industries') {
+      // All eleven billboards in one look.
+      const k = portrait ? 1.3 : 1;
+      wantedPos.set(x, 12 * k, z + 19 * k);
+      wantedLook.set(x, 4.2, z - 3);
     } else if (started && near && roofShows.includes(near)) {
       // These places show their results on the roof, so look a little higher.
       const k = portrait ? 1.25 : 1;
@@ -157,6 +183,12 @@ export function CameraRig() {
     } else {
       wantedPos.set(x - 0.6, 1.75, z + 5);
       wantedLook.set(x - 1.15, 1.05, z);
+    }
+    if (tour !== null && !open) {
+      // The text of the tour covers the bottom of the screen, so the player stands higher.
+      wantedPos.y += 1.5;
+      wantedPos.z += 3;
+      wantedLook.y -= portrait ? 5 : 3.2;
     }
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const jump = camera.position.distanceTo(wantedPos) > 60; // in or out of the gym

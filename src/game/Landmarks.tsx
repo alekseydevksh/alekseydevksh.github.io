@@ -5,14 +5,15 @@ import { MathUtils, type Group } from 'three';
 import { landTexture } from './globe';
 import { Block, Copies, type Item } from './shapes';
 import { FIX_COUNT, useCity } from './store';
-import { Juniors, Phone, StoreRow, TaskBoard } from './WorkRoofs';
+import { signTexture } from './textures';
+import { Juniors } from './WorkRoofs';
 import type { BuildingData } from './world';
 
 const GOLD = '#e8b12a';
 const DARK = '#2b3038';
 
 /** The market has no walls: a frame (the shell) and three stalls (the remotes). */
-export function MarketBody({ b, trim }: { b: BuildingData; trim: string }) {
+export function MarketBody({ b, trim }: { b: { w: number; d: number; h: number }; trim: string }) {
   const broken = useCity((s) => s.broken);
   const posts = useMemo<Item[]>(
     () => [-1, 1].flatMap((x) => [-1, 1].map((z): Item => ({ at: [x * (b.w / 2 - 0.15), b.h / 2, z * (b.d / 2 - 0.15)], scale: [0.26, b.h, 0.26] }))),
@@ -74,23 +75,15 @@ function Stall({ x, down, trim, goods: kind }: { x: number; down: boolean; trim:
 /** What sits on the roofs and reacts to the games inside. */
 export function Roof({ b, trim }: { b: BuildingData; trim: string }) {
   switch (b.id) {
-    case 'school': return <Pencil y={b.h} trim={trim} />;
-    case 'bank': return <Bank b={b} trim={trim} />;
-    case 'shops': return <Cups b={b} trim={trim} />;
     case 'underground': return <Pipes y={b.h} trim={trim} />;
     case 'travel': return <Globe y={b.h} trim={trim} />;
-    case 'everhour': return <Hourglass y={b.h} trim={trim} />;
-    case 'cafe': return <Mug y={b.h} trim={trim} />;
     case 'control': return <Gauge y={b.h} trim={trim} />;
     case 'team': return <Juniors y={b.h} trim={trim} />;
-    case 'helpdesk': return <TaskBoard y={b.h} trim={trim} />;
-    case 'pension': return <Phone y={b.h} trim={trim} />;
-    case 'stores': return <StoreRow y={b.h} trim={trim} />;
     default: return null;
   }
 }
 
-function Pencil({ y, trim }: { y: number; trim: string }) {
+export function Pencil({ y, trim }: { y: number; trim: string }) {
   const launched = useCity((s) => s.launched);
   const ref = useRef<Group>(null);
   useFrame(({ clock }, dt) => {
@@ -110,7 +103,7 @@ function Pencil({ y, trim }: { y: number; trim: string }) {
   );
 }
 
-function Bank({ b, trim }: { b: BuildingData; trim: string }) {
+export function Coins({ y }: { y: number }) {
   const released = useCity((s) => s.released);
   const coins = useRef<Group>(null);
   const grown = useRef(0);
@@ -124,37 +117,22 @@ function Bank({ b, trim }: { b: BuildingData; trim: string }) {
     });
   });
   return (
-    <>
-      {[-1, 1].map((x) => (
-        <group key={x} position={[x * (b.w / 2 - 0.35), 0, b.d / 2 + 0.5]}>
-          <mesh castShadow position={[0, b.h / 2, 0]}><cylinderGeometry args={[0.28, 0.32, b.h, 18]} /><meshStandardMaterial color="#f3f1ea" /></mesh>
-          <Block size={[0.8, 0.22, 0.8]} position={[0, 0.13, 0]} color="#f3f1ea" />
-        </group>
+    <group ref={coins} position={[0, y + 0.25, 0.4]}>
+      {Array.from({ length: 15 }, (_, i) => (
+        <mesh key={i} castShadow position={[0, 0.12 + i * 0.22, 0]}>
+          <cylinderGeometry args={[0.95, 0.95, 0.19, 28]} />
+          <meshStandardMaterial color={i % 2 ? GOLD : '#f4c74e'} roughness={0.45} />
+        </mesh>
       ))}
-      <Block size={[b.w + 0.5, 0.5, 1.3]} position={[0, b.h + 0.02, b.d / 2 + 0.35]} color={trim} />
-      <group ref={coins} position={[0, b.h + 0.25, 0.4]}>
-        {Array.from({ length: 15 }, (_, i) => (
-          <mesh key={i} castShadow position={[0, 0.12 + i * 0.22, 0]}>
-            <cylinderGeometry args={[0.95, 0.95, 0.19, 28]} />
-            <meshStandardMaterial color={i % 2 ? GOLD : '#f4c74e'} roughness={0.45} />
-          </mesh>
-        ))}
-      </group>
-    </>
+    </group>
   );
 }
 
-function Cups({ b, trim }: { b: BuildingData; trim: string }) {
+export function Cups({ y }: { y: number }) {
   return (
     <>
-      <Cup x={-1.4} y={b.h + 0.25} colour={GOLD} scale={1.15} />
-      <Cup x={1.5} y={b.h + 0.25} colour="#b87333" scale={0.9} />
-      {[-1, 1].map((x) => (
-        <group key={x} position={[x * 2.5, 2.2, b.d / 2 + 0.55]} rotation-x={0.3}>
-          <Block size={[2.2, 0.1, 1.2]} r={0.03} color="#fffaf0" />
-          {[-0.75, 0, 0.75].map((s) => <Block key={s} size={[0.37, 0.12, 1.21]} r={0.03} position={[s, 0.01, 0]} color={trim} />)}
-        </group>
-      ))}
+      <Cup x={-1.4} y={y + 0.25} colour={GOLD} scale={1.3} />
+      <Cup x={1.6} y={y + 0.25} colour="#b87333" scale={1} />
     </>
   );
 }
@@ -262,7 +240,7 @@ function Globe({ y, trim }: { y: number; trim: string }) {
 }
 
 /** Sand runs for a minute, then the glass turns over. A well tracked hour turns the sand gold. */
-function Hourglass({ y, trim }: { y: number; trim: string }) {
+export function Hourglass({ y, trim }: { y: number; trim: string }) {
   const tracked = useCity((s) => s.tracked);
   const glass = useRef<Group>(null);
   const upper = useRef<Group>(null);
@@ -297,24 +275,48 @@ function Hourglass({ y, trim }: { y: number; trim: string }) {
   );
 }
 
-function Mug({ y, trim }: { y: number; trim: string }) {
-  const steam = useRef<Group>(null);
+/** Shopping bags: one huge bag with a number on it, or a row of three small ones. */
+export function Bags({ y, trim, label }: { y: number; trim: string; label?: string }) {
+  const texture = useMemo(() => signTexture(label ?? 'SHOP', trim, 512), [label, trim]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  const ref = useRef<Group>(null);
   useFrame(({ clock }) => {
-    steam.current!.children.forEach((puff, i) => {
-      const t = (clock.elapsedTime * 0.3 + i / 4) % 1;
-      puff.position.set(Math.sin(t * 6 + i * 2) * 0.3, 1.9 + t * 2, 0);
-      puff.scale.setScalar(0.34 * Math.sin(t * Math.PI) + 0.01);
-    });
+    ref.current!.children.forEach((bag, i) => { bag.rotation.z = Math.sin(clock.elapsedTime * 1.6 + i) * 0.03; });
   });
   return (
-    <group position={[-0.2, y + 0.2, 0.6]}>
-      <mesh castShadow position={[0, 0.08, 0]}><cylinderGeometry args={[1.75, 1.4, 0.18, 32]} /><meshStandardMaterial color="#fffaf0" /></mesh>
-      <mesh castShadow position={[0, 0.95, 0]}><cylinderGeometry args={[1.15, 0.8, 1.6, 32]} /><meshStandardMaterial color={trim} /></mesh>
-      <mesh position={[0, 1.76, 0]}><cylinderGeometry args={[1, 1, 0.04, 32]} /><meshStandardMaterial color="#6b4028" /></mesh>
-      <mesh castShadow position={[1.15, 1, 0]}><torusGeometry args={[0.45, 0.13, 12, 24]} /><meshStandardMaterial color={trim} /></mesh>
-      <group ref={steam}>
-        {[0, 1, 2, 3].map((i) => <mesh key={i}><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#ffffff" transparent opacity={0.7} flatShading /></mesh>)}
-      </group>
+    <group ref={ref} position={[0, y + 0.22, 0.8]}>
+      {(label ? [0] : [-2.7, 0, 2.7]).map((x) => (
+        <group key={x} position={[x, 0, 0]} scale={label ? 1.5 : 0.95}>
+          <Block size={[2, 2, 1]} r={0.05} position={[0, 1, 0]} color={trim} />
+          <mesh castShadow position={[0, 2, 0]}><torusGeometry args={[0.45, 0.07, 10, 24, Math.PI]} /><meshStandardMaterial color={DARK} /></mesh>
+          <mesh position={[0, 1, 0.51]}><planeGeometry args={[1.8, 0.56]} /><meshBasicMaterial map={texture} toneMapped={false} /></mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+const PAGES = ['#3b7f9e', '#a8437a', '#2f7a5a', '#c0621a', '#7a4fb0', '#b8452f'];
+
+/** One small browser window per application. */
+export function Screens({ y, columns, rows, count }: { y: number; columns: number; rows: number; count: number }) {
+  const size = columns > 4 ? 1.15 : 2.7;
+  const cells = useMemo(() => Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / columns);
+    const inRow = Math.min(columns, count - row * columns);
+    return { x: ((i % columns) - (inRow - 1) / 2) * size * 1.08, y: (rows - 1 - row + 0.5) * size * 0.78 };
+  }), [columns, rows, count, size]);
+  const layer = (dx: number, dy: number, w: number, h: number, z: number): Item[] =>
+    cells.map((c) => ({ at: [c.x + dx * size, c.y + dy * size, z], scale: [w * size, h * size, 0.1] }));
+  return (
+    <group position={[0, y + 0.4, 0.8]} rotation-x={-0.14}>
+      <Copies items={layer(0, 0, 1, 0.7, 0)}><boxGeometry /><meshStandardMaterial color="#fffaf0" /></Copies>
+      <Copies items={layer(0, 0.29, 1, 0.13, 0.03)} shadow={false}><boxGeometry /><meshStandardMaterial color={DARK} /></Copies>
+      {PAGES.map((colour, k) => {
+        const own = layer(-0.2, -0.05, 0.42, 0.36, 0.03).filter((_, i) => i % PAGES.length === k);
+        return own.length > 0 && <Copies key={colour} items={own} shadow={false}><boxGeometry /><meshStandardMaterial color={colour} /></Copies>;
+      })}
+      <Copies items={[...layer(0.24, 0.07, 0.34, 0.06, 0.03), ...layer(0.24, -0.07, 0.34, 0.06, 0.03)]} shadow={false}><boxGeometry /><meshStandardMaterial color="#b9b3a6" /></Copies>
     </group>
   );
 }

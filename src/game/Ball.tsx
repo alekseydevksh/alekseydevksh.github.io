@@ -12,7 +12,7 @@ const axis = new Vector3();
 /** A football in the park. Run into it. */
 export function Ball() {
   const ref = useRef<Mesh>(null);
-  const at = useRef({ x: 15.5, z: 34 });
+  const at = useRef({ x: 14, z: 33.4 });
   const speed = useRef({ x: 0, z: 0 });
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
@@ -47,7 +47,7 @@ export function Ball() {
     ball.rotateOnWorldAxis(axis.set(v.z, 0, -v.x).normalize(), (total * dt) / R);
   });
   return (
-    <mesh ref={ref} castShadow position={[15.5, R + 0.1, 34]}>
+    <mesh ref={ref} castShadow position={[14, R + 0.1, 33.4]}>
       <icosahedronGeometry args={[R, 1]} />
       <meshStandardMaterial color="#fffaf0" flatShading />
       {[[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].map((n) => (

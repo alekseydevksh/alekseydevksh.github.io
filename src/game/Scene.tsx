@@ -3,11 +3,13 @@ import { Canvas } from '@react-three/fiber';
 import { Ball } from './Ball';
 import { Buildings } from './Buildings';
 import { Gym } from './Gym';
+import { Greens } from './Greens';
 import { Ground, Scenery } from './Ground';
 import { CameraRig, Player, Sun } from './Player';
 import { Rides } from './Rides';
 import { useCity } from './store';
 import { Traffic } from './Traffic';
+import { Works } from './Works';
 
 export default function Scene() {
   const night = useCity((s) => s.night);
@@ -20,6 +22,8 @@ export default function Scene() {
       <Sun />
       <Ground />
       <Scenery />
+      <Greens />
+      <Works />
       <Buildings />
       <Traffic />
       <Rides />

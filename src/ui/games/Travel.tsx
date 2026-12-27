@@ -8,8 +8,9 @@ const views: Record<View, { label: string; box: [number, number, number, number]
   world: { label: 'World', box: [-130, -130, 320, 213] },
   europe: { label: 'Europe', box: [-32, -101, 92, 64] },
   asia: { label: 'Asia and Australia', box: [30, -66, 158, 118] },
+  africa: { label: 'Africa', box: [-5, -40, 76, 55] },
 };
-const TINY = ['Malta', 'Luxembourg', 'Hong Kong'];
+const TINY = ['Malta', 'Luxembourg', 'Hong Kong', 'Singapore', 'San Marino', 'Vatican'];
 const WARSAW = project([21, 52.2]);
 
 const shapes = countries.map((c) => ({
@@ -92,7 +93,7 @@ export function Travel() {
         )}
       </svg>
       <p aria-live="polite">
-        {!trip ? `${mine.length} countries are on the map already, the rest will follow.`
+        {!trip ? `${mine.length} countries on the map. Pick one and fly there.`
           : landed ? <><strong>{trip.to.name}.</strong> {notes[trip.to.name] ?? `Stamp number ${stamped.indexOf(trip.to.name) + 1}.`}</>
           : `Flying to ${trip.to.name}`}
       </p>

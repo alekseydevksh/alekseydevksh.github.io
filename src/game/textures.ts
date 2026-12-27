@@ -12,15 +12,77 @@ function paint(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void
   return texture;
 }
 
-export function signTexture(text: string, background: string) {
-  return paint(1024, 160, (c) => {
+export function signTexture(text: string, background: string, width = 1024, ink = '#fffaf0') {
+  return paint(width, 160, (c) => {
     c.fillStyle = background;
-    c.fillRect(0, 0, 1024, 160);
-    c.fillStyle = '#fffaf0';
+    c.fillRect(0, 0, width, 160);
+    c.fillStyle = ink;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.font = '800 104px "Bricolage Grotesque Variable", sans-serif';
-    c.fillText(text, 512, 88, 960);
+    c.fillText(text, width / 2, 88, width - 64);
+  });
+}
+
+/** The plate of a project. Two words go on two lines, so they stay large. */
+export function plateTexture(text: string, background: string) {
+  return paint(512, 160, (c) => {
+    c.fillStyle = background;
+    c.fillRect(0, 0, 512, 160);
+    c.fillStyle = '#fffaf0';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    const words = text.split(' ');
+    const lines = text.length > 9 && words.length > 1 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [text];
+    c.font = `800 ${lines.length > 1 ? 74 : 100}px "Bricolage Grotesque Variable", sans-serif`;
+    lines.forEach((line, i) => c.fillText(line, 256, lines.length > 1 ? 47 + i * 70 : 86, 470));
+  });
+}
+
+/** A number big enough to read from across the street, and what it counts. */
+export function counterTexture(number: string, text: string, background: string) {
+  return paint(544, 400, (c) => {
+    c.fillStyle = background;
+    c.fillRect(0, 0, 544, 400);
+    c.fillStyle = '#fffaf0';
+    c.textAlign = 'center';
+    c.font = '800 236px "Bricolage Grotesque Variable", sans-serif';
+    c.fillText(number, 272, 236, 500);
+    c.font = '800 74px "Bricolage Grotesque Variable", sans-serif';
+    c.fillText(text, 272, 340, 500);
+  });
+}
+
+/** Brick walls for the works. One texture covers about two metres. */
+export function brickTexture(wall: string, repeatX: number, repeatY: number) {
+  const texture = paint(256, 256, (c) => {
+    c.fillStyle = wall;
+    c.fillRect(0, 0, 256, 256);
+    c.fillStyle = 'rgb(88 34 18 / 0.45)';
+    for (let row = 0; row < 8; row++) {
+      for (let i = -1; i < 4; i++) {
+        c.globalAlpha = 0.72 + ((row * 5 + i * 3) % 4) * 0.09;
+        c.fillRect(i * 64 + (row % 2) * 32 + 3, row * 32 + 3, 58, 26);
+      }
+    }
+  });
+  texture.wrapS = texture.wrapT = RepeatWrapping;
+  texture.repeat.set(repeatX, repeatY);
+  return texture;
+}
+
+/** A billboard: a large icon above the name of the industry. */
+export function boardTexture(name: string, icon: string, colour: string) {
+  return paint(384, 256, (c) => {
+    c.fillStyle = colour;
+    c.fillRect(0, 0, 384, 256);
+    c.fillStyle = '#fffaf0';
+    c.textAlign = 'center';
+    c.font = '800 60px "Bricolage Grotesque Variable", sans-serif';
+    c.fillText(name, 192, 224, 356);
+    c.translate(120, 16);
+    c.scale(6, 6);
+    c.fill(new Path2D(icon), 'evenodd');
   });
 }
 

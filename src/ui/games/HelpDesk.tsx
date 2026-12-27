@@ -38,7 +38,7 @@ export function HelpDesk() {
           </div>
         ))}
       </div>
-      <p aria-live="polite">{left ? `${left} ${left === 1 ? 'person is' : 'people are'} waiting. The board on the roof follows yours.` : 'All done, and everybody got a notification.'}</p>
+      <p aria-live="polite">{left ? `${left} ${left === 1 ? 'task is' : 'tasks are'} open. The board on the roof follows yours.` : 'All done, and everybody got a notification.'}</p>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { live, useCity } from './store';
 import { POND, ROADS_Z, ROAD_HALF, WALK_HALF, backdropTrees, benches, buildings, lamps, trees } from './world';
 
 const LENGTH = 190;
-const CENTRE_Z = 12;
+const CENTRE_Z = 25;
 
 export function Ground() {
   const night = useCity((s) => s.night);
@@ -127,15 +127,10 @@ export function Scenery() {
   );
   const posts = useMemo<Item[]>(() => lamps.map((l) => ({ at: [l.x, 1.7, l.z], scale: [0.14, 3.4, 0.14] })), []);
   const bulbs = useMemo<Item[]>(() => lamps.map((l) => ({ at: [l.x, 3.5, l.z], scale: 0.27 })), []);
-  const hedges = useMemo<Item[]>(
-    () => [17.45, 28, 31].map((x) => ({ at: [x, 0.5, -38.4], scale: [2.4, 1, 0.9] })),
-    [],
-  );
   return (
     <>
       <Copies items={trunks}><cylinderGeometry args={[0.16, 0.24, 1.8, 8]} /><meshStandardMaterial color="#7a5638" /></Copies>
       <Copies items={crowns}><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#5a9150" flatShading roughness={1} /></Copies>
-      <Copies items={hedges}><boxGeometry /><meshStandardMaterial color="#4c8047" roughness={1} /></Copies>
       <Copies items={posts}><boxGeometry /><meshStandardMaterial color="#3b414b" /></Copies>
       <Copies items={bulbs} shadow={false}>
         <sphereGeometry args={[1, 14, 10]} />

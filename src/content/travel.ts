@@ -9,19 +9,20 @@ export const countries: Country[] = (raw as unknown as [string, [number, number]
   rings: rings.map((flat) => Array.from({ length: flat.length / 2 }, (_, i): [number, number] => [flat[i * 2] / 10, flat[i * 2 + 1] / 10])),
 }));
 
-export type Region = 'europe' | 'asia';
+export type Region = 'europe' | 'asia' | 'africa';
 
-/**
- * Countries on the map. To add one, write its name as in world-map.json and its region.
- * The list is not complete yet.
- */
+/** Countries on the map. To add one, write its name as in world-map.json and its region. */
 export const visited: Record<string, Region> = {
-  Austria: 'europe', Belarus: 'europe', Belgium: 'europe', Czechia: 'europe', Denmark: 'europe', Estonia: 'europe',
-  Finland: 'europe', France: 'europe', Georgia: 'europe', Germany: 'europe', Greece: 'europe', Hungary: 'europe',
-  Iceland: 'europe', Ireland: 'europe', Italy: 'europe', Latvia: 'europe', Lithuania: 'europe', Luxembourg: 'europe',
-  Malta: 'europe', Netherlands: 'europe', Norway: 'europe', Poland: 'europe', Portugal: 'europe', Russia: 'europe',
-  Slovakia: 'europe', Slovenia: 'europe', Spain: 'europe', Sweden: 'europe', Ukraine: 'europe', 'United Kingdom': 'europe',
-  Australia: 'asia', Cambodia: 'asia', 'Hong Kong': 'asia', Japan: 'asia', 'Sri Lanka': 'asia', Taiwan: 'asia', Vietnam: 'asia',
+  Albania: 'europe', Austria: 'europe', Belarus: 'europe', Belgium: 'europe', Bulgaria: 'europe',
+  Croatia: 'europe', Czechia: 'europe', Denmark: 'europe', France: 'europe', Georgia: 'europe',
+  Germany: 'europe', Greece: 'europe', Hungary: 'europe', Iceland: 'europe', Italy: 'europe', Latvia: 'europe',
+  Lithuania: 'europe', Luxembourg: 'europe', Malta: 'europe', Netherlands: 'europe', Norway: 'europe',
+  Poland: 'europe', Portugal: 'europe', Romania: 'europe', Russia: 'europe', 'San Marino': 'europe',
+  Slovakia: 'europe', Spain: 'europe', Sweden: 'europe', Turkey: 'europe', Ukraine: 'europe',
+  'United Kingdom': 'europe', Vatican: 'europe',
+  Australia: 'asia', Cambodia: 'asia', China: 'asia', 'Hong Kong': 'asia', Japan: 'asia', Malaysia: 'asia',
+  Singapore: 'asia', 'Sri Lanka': 'asia', Taiwan: 'asia', 'United Arab Emirates': 'asia', Vietnam: 'asia',
+  Egypt: 'africa', Tanzania: 'africa',
 };
 
 /** Said on arrival instead of the usual line. */

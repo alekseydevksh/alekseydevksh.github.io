@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { districts, placeOrder, places } from '@/content/places';
 import { live, useCity } from '@/game/store';
-import { POND, ROADS_Z, ROAD_HALF, WALK_HALF, buildings, districtAreas, districtAt, doors, trees } from '@/game/world';
+import { POND, ROADS_Z, ROAD_HALF, WALK_HALF, YARD, buildings, containers, districtAreas, districtAt, doors, trees } from '@/game/world';
 
-const CITY = { x: -35, z: -52.5, w: 70, h: 116.5 };
+const CITY = { x: -35.4, z: -22.7, w: 70.8, h: 82 };
 /** The small map shows the part around the player, the large one shows everything. */
 const NEAR = { w: 46, h: 36 };
 const EDGE = 1.9;
@@ -58,6 +58,7 @@ export function MiniMap() {
     >
       <svg ref={svg} viewBox={large ? `${CITY.x} ${CITY.z} ${CITY.w} ${CITY.h}` : `0 0 ${NEAR.w} ${NEAR.h}`} aria-hidden>
         <rect x={CITY.x} y={CITY.z} width={CITY.w} height={CITY.h} fill="#9cc274" />
+        <rect x={YARD.x - YARD.w / 2} y={YARD.z - YARD.d / 2} width={YARD.w} height={YARD.d} fill="#bab5a9" />
         {[WALK_HALF, ROAD_HALF].map((half) => (
           <g key={half} fill={half === ROAD_HALF ? '#6b6e78' : '#ddd5c5'}>
             {ROADS_Z.map((z) => <rect key={z} x={CITY.x} y={z - half} width={CITY.w} height={half * 2} />)}
@@ -66,6 +67,7 @@ export function MiniMap() {
         ))}
         <rect x={POND.x - POND.w / 2} y={POND.z - POND.d / 2} width={POND.w} height={POND.d} rx="1" fill="#5cb3cf" />
         {trees.map((t) => <circle key={`${t.x}${t.z}`} cx={t.x} cy={t.z} r="1.2" fill="#5a9150" />)}
+        {containers.map((c) => <rect key={c.x} x={c.x - c.w / 2} y={c.z - c.d / 2} width={c.w} height={c.d} rx="0.3" fill={c.colours[1]} />)}
         {large && districts.map((d) => {
           const a = districtAreas[d.id];
           const top = a.z - a.d / 2;

@@ -7,6 +7,13 @@ export const Shirt = ({ black }: { black: boolean }) => (
   </svg>
 );
 
+export const Question = () => (
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+    <path d="M8 8.6C8 3.6 16.4 3.8 16.2 8.8C16 12 12 11.8 12 15.4" {...line} strokeWidth={2.8} />
+    <circle cx="12" cy="20" r="1.8" fill="#22272f" />
+  </svg>
+);
+
 export const Speaker = ({ off }: { off: boolean }) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden>
     <path d="M3 9.2H7L12.2 4.8V19.2L7 14.8H3Z" fill="#22272f" {...line} />

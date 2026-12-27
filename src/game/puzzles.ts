@@ -94,9 +94,9 @@ export const mentoring = [
 // ── Pension app: the text before anybody publishes ──
 export const FIRST_HEADLINE = 'Start small, start today';
 
-// ── Help desk: tickets on the board ──
+// ── Task manager: tickets on the board ──
 export const columns = ['To do', 'Doing', 'Done'] as const;
-export const tickets = ['Laptop will not start', 'New badge', 'Access to the wiki', 'Second screen'];
+export const tickets = ['Fix the login page', 'Review the design', 'Update the docs', 'Prepare the demo'];
 
 // ── Everhour: stop the clock after exactly one hour ──
 const HOUR_MS = 6000;

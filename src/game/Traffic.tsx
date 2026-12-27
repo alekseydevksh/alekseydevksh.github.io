@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils, type Group } from 'three';
+import { RobotBody } from './AiLine';
 import { Character, type Look } from './Character';
 import { Block } from './shapes';
 import { loudnessAt, play, speak } from './sound';
@@ -46,26 +47,26 @@ function Car({ z, dir, start, color }: { z: number; dir: 1 | -1; start: number; 
   );
 }
 
-const people: { look: Look; z: number; from: number; to: number; pace: number; pitch: number; lines: string[] }[] = [
-  { look: { skin: '#c98d62', hair: '#2c1b14', shirt: '#3b7f9e', trousers: '#4a4038', shoes: '#eee6d8' }, z: 4.6, from: -30, to: -7, pace: 1.7, pitch: 57,
-    lines: ['Nice glasses! Is that leopard?', 'The bank got a new lever. Pull it!', 'The big cup on that roof is first prize.'] },
-  { look: { skin: '#f0c39d', hair: '#b8542a', shirt: '#e3c04a', trousers: '#39506b', shoes: '#6b3b2a' }, z: -33.7, from: 30, to: 7, pace: 1.4, pitch: 69,
-    lines: ['My snake only eats TypeScript.', 'Have you fixed the pipes yet?', 'Sixteen skills, one hungry snake.'] },
-  { look: { skin: '#8a5a3c', hair: '#1a1412', shirt: '#b6507a', trousers: '#2e3238', shoes: '#eee6d8' }, z: 28.4, from: 28, to: -28, pace: 1.6, pitch: 66,
-    lines: ['200 components moved in that tower!', 'The café has every industry on the menu.', 'Kick the ball, it is in the park.'] },
-  { look: { skin: '#e2ab84', hair: '#d8b25a', shirt: '#4c9a72', trousers: '#5a4636', shoes: '#22272f' }, z: 50.6, from: -30, to: -7, pace: 1.5, pitch: 60,
-    lines: ['I broke a stall. The market stayed open!', 'One hour is sixty minutes. I checked.', 'Is it me, or does this street load faster?'] },
-  { look: { skin: '#f3cfae', hair: '#6b3a22', shirt: '#7a5fb0', trousers: '#33404d', shoes: '#eee6d8' }, z: 50.8, from: 30, to: 7, pace: 1.8, pitch: 71,
-    lines: ['48 countries! Where to next?', 'Is that a swallow on your arm?', 'Race you to the gym!'] },
-  { look: { skin: '#d9a27a', hair: '#3a2a20', shirt: '#d2622c', trousers: '#3b4552', shoes: '#eee6d8' }, z: -3.7, from: 30, to: 7, pace: 1.5, pitch: 62,
-    lines: ['I wrote one text and it is on every screen!', 'Every store here has the same button.', 'That phone on the roof is huge.'] },
-  { look: { skin: '#f0c39d', hair: '#22272f', shirt: '#5b6bc0', trousers: '#4a4038', shoes: '#6b3b2a' }, z: -33.5, from: -30, to: -7, pace: 1.6, pitch: 68,
-    lines: ['My first review had only three comments!', 'Somebody closed all the tickets.', 'Four months, and the school was open.'] },
+const people: { look: Look; robot?: boolean; z: number; from: number; to: number; pace: number; pitch: number; lines: string[] }[] = [
+  { look: { skin: '#c98d62', hair: '#2c1b14', shirt: '#3b7f9e', trousers: '#4a4038', shoes: '#eee6d8' }, z: 4.6, from: -31, to: -7, pace: 1.7, pitch: 57,
+    lines: ['Nice glasses! Is that leopard?', 'Four companies, and every project is inside.', 'Four months, and the school was open.'] },
+  { look: { skin: '#f0c39d', hair: '#b8542a', shirt: '#e3c04a', trousers: '#39506b', shoes: '#6b3b2a' }, z: -3.7, from: 30, to: 7, pace: 1.4, pitch: 69,
+    lines: ['My snake only eats TypeScript.', 'Have you fixed the pipes yet?', 'My first review had only three comments!'] },
+  { look: { skin: '#8a5a3c', hair: '#1a1412', shirt: '#b6507a', trousers: '#2e3238', shoes: '#eee6d8' }, z: 28.4, from: 30, to: -30, pace: 1.6, pitch: 66,
+    lines: ['200 components moved in that tower!', 'Eleven industries on one wall. Which one is yours?', 'Kick the ball, it is in the park.'] },
+  { look: { skin: '#e2ab84', hair: '#d8b25a', shirt: '#4c9a72', trousers: '#5a4636', shoes: '#22272f' }, z: 46.6, from: -30, to: -7, pace: 1.5, pitch: 60,
+    lines: ['I broke a stall up there. The market stayed open!', 'One hour is sixty minutes. I checked.', 'I wrote one text and it is on every screen!'] },
+  { look: { skin: '#f3cfae', hair: '#6b3a22', shirt: '#7a5fb0', trousers: '#33404d', shoes: '#eee6d8' }, z: 46.8, from: 30, to: 7, pace: 1.8, pitch: 71,
+    lines: ['46 countries! Where to next?', 'Is that a swallow on your arm?', 'Race you to the gym!'] },
+  { look: { skin: '#d9a27a', hair: '#3a2a20', shirt: '#d2622c', trousers: '#3b4552', shoes: '#eee6d8' }, z: -3.7, from: -31, to: -7, pace: 1.5, pitch: 62,
+    lines: ['Thirty web apps on one roof!', 'Somebody closed all the tickets.', 'I love the smell of fresh components.'] },
+  { look: { skin: '#f0c39d', hair: '#b8542a', shirt: '#e3c04a', trousers: '#39506b', shoes: '#6b3b2a' }, robot: true, z: 20.9, from: -30, to: -20, pace: 1.3, pitch: 80,
+    lines: ['Beep. I write the code, a human reviews it.', 'My button was crooked. He noticed.', 'Tests are green. Ship it? Please?'] },
 ];
 const TALK_MS = 3600;
 const PAUSE_MS = 9000;
 
-function Person({ look, z, from, to, pace, pitch, lines }: (typeof people)[number]) {
+function Person({ look, robot, z, from, to, pace, pitch, lines }: (typeof people)[number]) {
   const ref = useRef<Group>(null);
   const goal = useRef(to);
   const speed = useRef(pace);
@@ -98,7 +99,7 @@ function Person({ look, z, from, to, pace, pitch, lines }: (typeof people)[numbe
   });
   return (
     <group ref={ref} position={[from, 0.12, z]}>
-      <Character look={look} speed={() => speed.current * 1.6} wave={() => performance.now() - lastTalk.current < 1300} />
+      {robot ? <RobotBody trim="#7a4fb0" /> : <Character look={look} speed={() => speed.current * 1.6} wave={() => performance.now() - lastTalk.current < 1300} />}
       {line && <Bubble text={line} />}
     </group>
   );
@@ -149,9 +150,8 @@ export function Traffic() {
     <>
       <Car z={1.5} dir={1} start={-22} color="#e4a62b" />
       <Car z={-1.5} dir={-1} start={16} color="#4d9a78" />
-      <Car z={-28.5} dir={1} start={8} color="#5b7fc0" />
       <Car z={25.5} dir={1} start={-34} color="#d8dde0" />
-      <Car z={52.5} dir={-1} start={30} color="#c65a4a" />
+      <Car z={48.5} dir={-1} start={30} color="#c65a4a" />
       {people.map((p) => <Person key={p.pitch} {...p} />)}
       <Ducks />
     </>

@@ -147,10 +147,11 @@ export function startSound() {
     if (now.muted !== was.muted) volumeNow();
     if (now.open !== was.open) play(now.open ? 'open' : 'close');
     if (now.ride !== was.ride) play('hop');
-    const won = (['piped', 'launched', 'released', 'tracked', 'mentored'] as const).some((k) => now[k] && !was[k]);
+    const won = (['piped', 'launched', 'released', 'tracked', 'mentored', 'shipped'] as const).some((k) => now[k] && !was[k]);
     if (won || now.stamped.length > was.stamped.length || now.inked.length > was.inked.length) play('win');
     if (now.tickets !== was.tickets) play(now.tickets.every((c) => c === 2) ? 'bell' : 'pop');
     if (now.headline !== was.headline) play('bell');
+    if (now.industry !== was.industry) play('pop');
     if (now.storeButton !== was.storeButton) play('thud');
     if (now.floors !== was.floors) play('thud');
     now.broken.forEach((down, i) => { if (down !== was.broken[i]) play(down ? 'crash' : 'pop'); });
