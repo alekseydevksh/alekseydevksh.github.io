@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import '@fontsource-variable/bricolage-grotesque';
 import './globals.css';
 import { person } from '@/content/places';
+import { Stats } from '@/ui/Stats';
 
 export const metadata: Metadata = {
   title: `${person.name}, ${person.role}`,
@@ -13,7 +14,10 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Stats />
+      </body>
     </html>
   );
 }

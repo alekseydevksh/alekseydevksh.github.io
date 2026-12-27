@@ -63,6 +63,7 @@ Next.js, React and TypeScript, with Three.js through React Three Fiber for the 3
 - **No 3D files.** The character, the buildings and the cars are built in code from simple shapes.
 - **No audio files.** The music and every sound are generated in the browser with the Web Audio API.
 - **No physics engine.** Walking, riding and collisions are a few small functions with tests.
+- **Visit counts.** [GoatCounter](https://www.goatcounter.com), without cookies: pages, where visitors came from, and a few events such as a CV download.
 - **The CV.** The PDF is `public/Aliaksei-Dzeuksh-CV.pdf`, exported from my CV document. The classic page holds the same text in `app/classic/page.tsx`.
 
 ## Find your way in the code

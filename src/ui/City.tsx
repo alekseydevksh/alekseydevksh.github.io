@@ -13,6 +13,7 @@ import { MiniMap } from './MiniMap';
 import { PlaceCard } from './PlaceCard';
 import { Stick } from './Stick';
 import { Tour } from './Tour';
+import { track } from './track';
 
 const Scene = dynamic(() => import('@/game/Scene'), { ssr: false });
 
@@ -64,8 +65,8 @@ export function City() {
             <div className="actions">
               {state !== 'unsupported' && (
                 <div className="ways">
-                  <button className="sign" onClick={() => { startSound(); start(); setHelp(controlsWanted()); }} disabled={state === 'loading'}>Walk into the city</button>
-                  <button className="sign quiet" onClick={() => { startSound(); startTour(); }} disabled={state === 'loading'}>One-minute tour</button>
+                  <button className="sign" onClick={() => { track('walk-in'); startSound(); start(); setHelp(controlsWanted()); }} disabled={state === 'loading'}>Walk into the city</button>
+                  <button className="sign quiet" onClick={() => { track('tour-start'); startSound(); startTour(); }} disabled={state === 'loading'}>One-minute tour</button>
                 </div>
               )}
               <Link className="text-link" href="/classic">Read the classic CV version</Link>
