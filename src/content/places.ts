@@ -35,12 +35,12 @@ export const person = {
   name: 'Aliaksei Dzeuksh',
   role: 'Senior Frontend Engineer',
   summary:
-    '14 years in web development. React, TypeScript, Next.js, design systems and AI-assisted development.',
+    '14 years in web development. React, TypeScript, Next.js, Node.js, React Native, design systems and AI-assisted development.',
   location: 'Warsaw, Poland',
   email: 'alekseydevksh@gmail.com',
 };
 
-/** Made from the classic page with `pnpm cv`. The path is relative, so it works at any address. */
+/** The CV exported from the document, kept in `public/`. The path is relative, so it works at any address. */
 export const CV_FILE = 'Aliaksei-Dzeuksh-CV.pdf';
 
 export const links = [

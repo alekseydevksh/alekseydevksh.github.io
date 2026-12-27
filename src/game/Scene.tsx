@@ -26,10 +26,11 @@ export default function Scene() {
       <Works />
       <Buildings />
       <Traffic />
-      <Rides />
       <Ball />
       {inGym && <Gym />}
       <Player />
+      {/* After the player, or a ridden board would trail one frame behind and twitch. */}
+      <Rides />
       <CameraRig />
     </Canvas>
   );

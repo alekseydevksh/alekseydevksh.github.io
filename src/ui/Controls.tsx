@@ -1,11 +1,13 @@
 'use client';
 import { useEffect } from 'react';
 
+/** Each block is laid out like on the keyboard: one key on top, three below. */
+const walk = [['W', 'A', 'S', 'D'], ['↑', '←', '↓', '→']];
+const arrows: Record<string, string> = { '↑': 'Up arrow', '←': 'Left arrow', '↓': 'Down arrow', '→': 'Right arrow' };
 const keyboard = [
-  { keys: ['W', 'A', 'S', 'D'], does: 'Walk, or use the arrow keys' },
   { keys: ['E'], does: 'Open a door' },
-  { keys: ['F'], does: 'Ride a skateboard or scooter' },
   { keys: ['M'], does: 'Large map' },
+  { keys: ['F'], does: 'Ride a skateboard or scooter' },
   { keys: ['H'], does: 'Hide or show this list' },
 ];
 const touch = [
@@ -31,7 +33,17 @@ export function Controls({ shown, onToggle }: { shown: boolean; onToggle: () => 
   if (!shown) return null;
   return (
     <section className="controls plate" id="controls" aria-label="Controls">
-      <dl>
+      <dl className={isTouch() ? undefined : 'two'}>
+        {!isTouch() && (
+          <div>
+            <dt className="pads">
+              {walk.map((pad) => (
+                <span className="pad" key={pad[0]}>{pad.map((k) => <kbd key={k} aria-label={arrows[k]}>{k}</kbd>)}</span>
+              ))}
+            </dt>
+            <dd>Walk with WASD or the arrow keys</dd>
+          </div>
+        )}
         {(isTouch() ? touch : keyboard).map((c) => (
           <div key={c.does}><dt>{c.keys.map((k) => <kbd key={k}>{k}</kbd>)}</dt><dd>{c.does}</dd></div>
         ))}

@@ -94,11 +94,10 @@ function DoorMarker({ z, done }: { z: number; done: BuildingData['place'] }) {
   const visited = useCity((s) => s.visited.includes(done));
   const ref = useRef<Mesh>(null);
   useFrame(({ clock }) => {
-    ref.current!.position.y = 0.17 + (Math.sin(clock.elapsedTime * 2.4) + 1) * 0.02;
     ref.current!.scale.setScalar(1 + Math.sin(clock.elapsedTime * 2.4) * 0.06);
   });
   return (
-    <mesh ref={ref} position={[0, 0.17, z + 0.5]} rotation-x={-Math.PI / 2}>
+    <mesh ref={ref} position={[0, 0.13, z + 0.5]} rotation-x={-Math.PI / 2}>
       <ringGeometry args={[0.75, 0.95, 36]} />
       <meshBasicMaterial color={visited ? '#ffffff' : '#ffc93c'} transparent opacity={visited ? 0.45 : 1} />
     </mesh>

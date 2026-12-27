@@ -2,7 +2,7 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Component, useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { industries, person, places } from '@/content/places';
+import { person, places } from '@/content/places';
 import { startSound } from '@/game/sound';
 import { useCity } from '@/game/store';
 import { rides } from '@/game/world';
@@ -61,16 +61,12 @@ export function City() {
             <h1>{person.name}</h1>
             <p><strong>{person.role}, {person.location}</strong></p>
             <p>{state === 'unsupported' ? 'The city needs WebGL, which this browser does not offer.' : `${person.summary} I turned my work into a small city.`}</p>
-            <ul className="known" aria-label="Industries I have worked in">
-              {industries.slice(0, 5).map((i) => <li key={i.name} style={{ '--board': i.colour } as CSSProperties}>{i.name}</li>)}
-              <li>and {industries.length - 5} more</li>
-            </ul>
             <div className="actions">
               {state !== 'unsupported' && (
-                <button className="sign" onClick={() => { startSound(); start(); setHelp(controlsWanted()); }} disabled={state === 'loading'}>Walk into the city</button>
-              )}
-              {state !== 'unsupported' && (
-                <button className="sign quiet" onClick={() => { startSound(); startTour(); }} disabled={state === 'loading'}>One-minute tour</button>
+                <div className="ways">
+                  <button className="sign" onClick={() => { startSound(); start(); setHelp(controlsWanted()); }} disabled={state === 'loading'}>Walk into the city</button>
+                  <button className="sign quiet" onClick={() => { startSound(); startTour(); }} disabled={state === 'loading'}>One-minute tour</button>
+                </div>
               )}
               <Link className="text-link" href="/classic">Read the classic CV version</Link>
             </div>
@@ -110,7 +106,7 @@ export function City() {
               {near && <button className="sign" onClick={enter}>Open {places[near].name ?? places[near].sign.toLowerCase()}<kbd>E</kbd></button>}
             </div>
           ) : (
-            !moved && !help && <p className="plate hint">{isTouch() ? 'Walk with the joystick, or tap where you want to go' : 'Walk with WASD, or press H to see all the keys'}</p>
+            !moved && !help && <p className="plate hint">{isTouch() ? 'Walk with the joystick, or tap where you want to go' : 'Walk with WASD or the arrow keys. Press H for all the keys'}</p>
           )}
           {open && <PlaceCard key={open} id={open} />}
         </>

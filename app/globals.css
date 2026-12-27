@@ -42,6 +42,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .start h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
 .start p { margin-top: 0.8rem; color: var(--soft); }
 .start .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.5rem; }
+/* The two ways in stay side by side, on the narrowest phone too. */
+.ways { display: flex; gap: 0.8rem; }
+.ways .sign { white-space: nowrap; }
+@media (max-width: 480px) { .ways { width: 100%; gap: 0.5rem; } .ways .sign { flex: auto; padding-inline: 0.4rem; font-size: clamp(0.78rem, 3.9vw, 1rem); } }
 
 @media (orientation: portrait) { .start { justify-content: flex-end; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); } }
 
@@ -264,17 +268,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Controls: bottom right, across from the map. */
 .controls { position: absolute; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); padding: 0.8rem 1rem; }
 .controls dl { display: grid; gap: 0.45rem; margin: 0; }
+.controls dl .pads { gap: 0.9rem; }
+.pad { display: grid; grid-template-columns: repeat(3, 1.7rem); gap: 0.25rem 0.2rem; }
+.pad kbd { padding-inline: 0; }
+.pad kbd:first-child { grid-column: 2; }
+.pad kbd:nth-child(2) { grid-column: 1; }
 .controls dl div { display: grid; grid-template-columns: 7.4rem auto; align-items: center; gap: 0.7rem; }
 .controls dt { display: flex; gap: 0.2rem; }
 .controls dd { margin: 0; line-height: 1.25; }
+/* The two key blocks need the whole width, so their text goes underneath. */
+.controls dl.two { grid-template-columns: auto auto; column-gap: 1.2rem; }
+.controls dl.two div { grid-template-columns: 1.7rem auto; gap: 0.5rem; }
+.controls dl.two div:has(.pads) { grid-column: 1 / -1; grid-template-columns: 1fr; justify-items: start; gap: 0.35rem; padding-bottom: 0.45rem; border-bottom: 2px solid var(--line); }
 .controls kbd { min-width: 1.7rem; padding: 0.05rem 0.4rem; border: 2px solid var(--ink); border-radius: 0.35rem; background: #fff; box-shadow: 0 2px 0 var(--ink); font: inherit; font-weight: 750; text-align: center; }
-@media (max-width: 1100px) { .controls { bottom: 7rem; } }
+@media (max-width: 1250px) { .controls { bottom: 7rem; } }
 @media (pointer: coarse) { .controls { top: calc(max(1rem, env(safe-area-inset-top)) + 4.9rem); right: 1rem; left: 1rem; bottom: auto; z-index: 2; } .hud-top { gap: 0.5rem; } .switches { gap: 0.4rem; } }
 
 /* Start screen and cards */
-.start .known { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; padding: 0; list-style: none; }
-.known li { padding: 0.12rem 0.6rem; border-radius: 0.35rem; font-size: 0.92rem; font-weight: 650; }
-.known li:not(:last-child) { background: var(--board); color: #fff; }
 .card hgroup { display: grid; gap: 0.5rem; }
 .card hgroup p { color: var(--soft); font-weight: 650; line-height: 1.35; }
 .card ul.built { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }

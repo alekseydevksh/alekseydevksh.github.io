@@ -55,7 +55,6 @@ Then open http://localhost:3210.
 | `pnpm build` | Writes a static site to `out/`, ready for any static host |
 | `pnpm typecheck` | Checks the types |
 | `pnpm test` | Runs the unit tests: map, collisions and game rules |
-| `pnpm cv` | Prints the classic page to the PDF in `public/`. Needs Google Chrome and Python 3. Run it after changing the CV |
 
 ## How it is made
 
@@ -64,7 +63,7 @@ Next.js, React and TypeScript, with Three.js through React Three Fiber for the 3
 - **No 3D files.** The character, the buildings and the cars are built in code from simple shapes.
 - **No audio files.** The music and every sound are generated in the browser with the Web Audio API.
 - **No physics engine.** Walking, riding and collisions are a few small functions with tests.
-- **One CV.** The PDF is printed from the classic page, so the two always say the same thing.
+- **The CV.** The PDF is `public/Aliaksei-Dzeuksh-CV.pdf`, exported from my CV document. The classic page holds the same text in `app/classic/page.tsx`.
 
 ## Find your way in the code
 

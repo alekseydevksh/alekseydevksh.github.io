@@ -7,7 +7,7 @@ import { CV_FILE, person } from '@/content/places';
 
 /**
  * The CV, word for word and laid out like the original document.
- * After a change here, run `pnpm cv` to make the PDF again.
+ * After a change here, export the document again and replace the PDF in `public/`.
  */
 export const metadata: Metadata = { title: `${person.name}, CV` };
 
