@@ -46,7 +46,7 @@ export function OneHour() {
       </svg>
       <div>
         <p aria-live="polite">
-          {started !== null ? 'The hand hides after 40 minutes. Keep counting.' : minutes === null ? 'One hour lasts six seconds here.' : <><strong>{Math.round(minutes)} minutes.</strong> {judgeHour(minutes).text}</>}
+          {started !== null ? 'The hand hides after 40 minutes. Keep counting.' : minutes === null ? 'One hour takes six seconds here.' : <><strong>{Math.round(minutes)} minutes.</strong> {judgeHour(minutes).text}</>}
         </p>
         <button className="sign" onClick={press}>{started !== null ? 'Stop' : minutes === null ? 'Start the clock' : 'Try again'}</button>
       </div>

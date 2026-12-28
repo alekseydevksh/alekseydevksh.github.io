@@ -67,7 +67,7 @@ export function planMvp(picked: FeatureId[]) {
   if (weeks > WEEKS) return { weeks, ok: false, verdict: `${weeks} weeks. The school year has started without you.` };
   if (missing) return { weeks, ok: false, verdict: `On time, but nobody can use it without ${missing.name.toLowerCase()}.` };
   if (!login) return { weeks, ok: false, verdict: 'On time, but nobody can log in.' };
-  return { weeks, ok: true, verdict: 'Launched on time. Small, but it works from door to desk.' };
+  return { weeks, ok: true, verdict: 'Launched on time. Small, but everything important works.' };
 }
 
 // ── Control room: speed up a slow page and open it to everyone ──
@@ -103,6 +103,6 @@ const HOUR_MS = 6000;
 export const minutesAt = (ms: number) => (ms / HOUR_MS) * 60;
 export function judgeHour(minutes: number) {
   const off = Math.round(minutes) - 60;
-  if (Math.abs(off) <= 2) return { ok: true, text: off ? 'Close enough to bill as an hour.' : 'Exactly one hour. The sand on the roof turned gold.' };
-  return { ok: false, text: off < 0 ? 'Somebody left early.' : 'That is overtime.' };
+  if (Math.abs(off) <= 2) return { ok: true, text: off ? 'Very close to one hour.' : 'Exactly one hour. The sand on the roof turned gold.' };
+  return { ok: false, text: off < 0 ? 'Too early.' : 'Too late. That is overtime.' };
 }

@@ -9,7 +9,11 @@ import { CV_FILE, person } from '@/content/places';
  * The CV, word for word and laid out like the original document.
  * After a change here, export the document again and replace the PDF in `public/`.
  */
-export const metadata: Metadata = { title: `${person.name}, CV` };
+export const metadata: Metadata = {
+  title: `${person.name}, CV`,
+  description: `CV of ${person.name}, ${person.role} in Warsaw: experience, projects, skills and education.`,
+  alternates: { canonical: '/classic' },
+};
 
 export default function Classic() {
   return (

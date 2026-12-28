@@ -2,7 +2,7 @@
 import { CV_FILE, person, tour as stops } from '@/content/places';
 import { useCity } from '@/game/store';
 
-/** The short way for people with little time: five places, one sentence each. */
+/** The short way for people with little time: six places, a few numbers and sentences each. */
 export function Tour() {
   const { tour, moving, nextStop, endTour, enter } = useCity();
   if (tour === null) return null;
@@ -13,6 +13,9 @@ export function Tour() {
       <div className="tour-steps" aria-hidden>{stops.map((s, i) => <i key={s.place} className={i <= tour ? 'done' : ''} />)}</div>
       <div aria-live="polite">
         <h2>{stop.title}</h2>
+        {stop.facts && (
+          <ul className="facts">{stop.facts.map(([number, text]) => <li key={text}><b>{number}</b> {text}</li>)}</ul>
+        )}
         <p>{stop.text}</p>
       </div>
       <div className="row">

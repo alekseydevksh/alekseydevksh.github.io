@@ -115,6 +115,53 @@ export function tattooTexture(skin: string, id: InkId, coloured: boolean) {
   });
 }
 
+/** Fine-line forearm tattoos of a passer-by: a branch on one arm, a moon with a flower on the other. */
+export function fineLineTexture(skin: string, side: 1 | -1) {
+  return paint(128, 224, (c) => {
+    c.fillStyle = skin;
+    c.fillRect(0, 0, 128, 224);
+    c.strokeStyle = c.fillStyle = '#1c272e';
+    c.lineCap = 'round';
+    c.lineWidth = 6;
+    if (side === 1) {
+      c.stroke(new Path2D('M58 206C74 150 50 100 68 26'));
+      for (let i = 0; i < 6; i++) {
+        const out = i % 2 ? 1 : -1;
+        c.beginPath();
+        c.ellipse(62 + out * 22, 50 + i * 26, 20, 8, out * -0.6, 0, Math.PI * 2);
+        c.fill();
+      }
+      return;
+    }
+    c.fill(new Path2D('M78 26A34 34 0 1 0 78 90A27 27 0 1 1 78 26Z'));
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      c.beginPath();
+      c.ellipse(64 + Math.cos(a) * 21, 152 + Math.sin(a) * 21, 16, 9, a, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.beginPath();
+    c.arc(64, 152, 8, 0, Math.PI * 2);
+    c.fill();
+  });
+}
+
+export function heartTexture() {
+  return paint(256, 256, (c) => {
+    const heart = new Path2D('M128 224C40 160 24 116 24 84C24 50 50 30 78 30C100 30 118 42 128 62C138 42 156 30 178 30C206 30 232 50 232 84C232 116 216 160 128 224Z');
+    c.fillStyle = '#e8405f';
+    c.fill(heart);
+    c.lineWidth = 13;
+    c.lineJoin = 'round';
+    c.strokeStyle = '#22272f';
+    c.stroke(heart);
+    c.strokeStyle = '#fffaf0';
+    c.lineWidth = 12;
+    c.lineCap = 'round';
+    c.stroke(new Path2D('M56 88C56 72 64 62 78 60'));
+  });
+}
+
 export function inkSignTexture(id: InkId, background: string) {
   return paint(256, 256, (c) => {
     c.fillStyle = background;

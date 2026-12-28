@@ -6,7 +6,7 @@ import { Character, heroLook } from './Character';
 import { GYM } from './Gym';
 import { companies, type CompanyId } from '@/content/places';
 import { play, rollWheels } from './sound';
-import { live, useCity } from './store';
+import { kissing, live, useCity } from './store';
 import { PODIUM, ROAD_HALF, ROADS_Z, TOWER, buildings, doorNear, rides, roofShows, step } from './world';
 
 const SPEED = 5.4;
@@ -76,6 +76,14 @@ export function Player() {
       live.target = null;
       live.keys.clear();
     }
+    const held = kissing() && !open ? live.kiss : null;
+    if (held) {
+      x = z = 0;
+      live.target = null;
+      live.velocity = { x: 0, z: 0 };
+      live.heading = held.heading;
+      live.pos = { x: MathUtils.damp(live.pos.x, held.to.x, 9, dt), z: MathUtils.damp(live.pos.z, held.to.z, 9, dt) };
+    }
     const length = Math.hypot(x, z);
     const power = touring ? ease : live.target ? 1 : Math.min(length, 1);
     const kind = ride === null ? null : rides[ride].kind;
@@ -109,7 +117,7 @@ export function Player() {
     }
     // On the tour the player takes the first board on the way, and doors stay quiet until the stop.
     if (touring && closest !== null && live.way.length) useCity.setState({ ride: closest });
-    setNearRide(touring ? null : closest);
+    setNearRide(useCity.getState().tour !== null ? null : closest);
     setNear(started && !useCity.getState().moving ? doorNear(live.pos) : null);
 
     const g = ref.current!;
@@ -127,6 +135,7 @@ export function Player() {
         inked={inked}
         ride={ride}
         speed={() => live.speed}
+        hug={kissing}
         look={heroLook(night)}
       />
     </group>
@@ -188,7 +197,8 @@ export function CameraRig() {
       // The text of the tour covers the bottom of the screen, so the player stands higher.
       wantedPos.y += 1.5;
       wantedPos.z += 3;
-      wantedLook.y -= portrait ? 5 : 3.2;
+      const company = near !== null && near in companies; // the longest texts
+      wantedLook.y -= portrait ? (company ? 8.5 : 6.2) : company ? 5 : 3.2;
     }
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const jump = camera.position.distanceTo(wantedPos) > 60; // in or out of the gym

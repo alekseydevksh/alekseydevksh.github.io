@@ -293,7 +293,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* One-minute tour */
 .tour { position: absolute; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); translate: -50% 0; width: min(36rem, calc(100% - 2rem)); display: grid; gap: 0.8rem; padding: 1rem 1.2rem; }
 .tour h2 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.01em; }
-.tour p { margin-top: 0.3rem; min-height: 4.5em; }
+.tour p { margin-top: 0.5rem; line-height: 1.4; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.6rem; padding: 0; list-style: none; }
+.facts li { font-size: 0.88rem; font-weight: 600; line-height: 1.2; }
+.facts b { display: block; font-size: 1.7rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+@media (max-width: 480px) { .tour { padding-inline: 1rem; } .tour .row { gap: 0.5rem; } .tour .sign { padding-inline: 0.6rem; } .tour p { font-size: 0.94rem; } .facts { gap: 0.5rem; } .facts li { font-size: 0.8rem; } .facts b { font-size: 1.45rem; } }
 .tour-steps { display: grid; grid-auto-flow: column; gap: 0.3rem; }
 .tour-steps i { height: 0.45rem; border-radius: 0.2rem; background: var(--line); }
 .tour-steps .done { background: var(--ink); }

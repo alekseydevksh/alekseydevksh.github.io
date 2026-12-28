@@ -6,7 +6,7 @@ My portfolio as a small 3D city. Walk around, open the doors and read about the 
 
 I am Aliaksei Dzeuksh, a Senior Frontend Engineer from Warsaw. A CV lists what I did. Here you can play with it: move an old tower to Next.js floor by floor, connect the pipes between a database and a page, or break one market stall and watch the others keep working.
 
-In a hurry? The **One-minute tour** takes you to five places with a short text at each. The **Classic CV version** link in the corner opens my CV as a normal page, with a PDF to download.
+In a hurry? The **One-minute tour** takes you to six places with the main numbers and a short text at each. The **Classic CV version** link in the corner opens my CV as a normal page, with a PDF to download.
 
 ## What is in the city
 

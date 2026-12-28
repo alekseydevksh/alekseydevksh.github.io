@@ -17,7 +17,7 @@ export function Industries() {
         ))}
       </div>
       <p className="told" aria-live="polite">
-        {chosen ? <><strong>{chosen.name}.</strong> {chosen.text}<br /><small>{chosen.where}</small></> : 'The board you pick steps out on the building too.'}
+        {chosen ? <><strong>{chosen.name}.</strong> {chosen.text}<br /><small>{chosen.where}</small></> : 'Pick an industry to see what I built. Its billboard on the building moves too.'}
       </p>
     </div>
   );

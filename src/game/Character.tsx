@@ -6,7 +6,7 @@ import type { InkId } from '@/content/ink';
 import type { Pose } from './lifts';
 import type { RideKind } from './world';
 import { Block } from './shapes';
-import { leopardTexture, tattooTexture } from './textures';
+import { fineLineTexture, leopardTexture, tattooTexture } from './textures';
 
 export interface Look {
   skin: string;
@@ -16,6 +16,8 @@ export interface Look {
   shoes: string;
   /** Aliaksei's own details: bun, beard, leopard glasses and tattoos. */
   hero?: boolean;
+  /** A straight bob with a fringe, a nose ring and tattooed forearms. */
+  bob?: boolean;
   /** Wrestling singlet for the gym, in leopard to match the glasses. */
   singlet?: boolean;
 }
@@ -46,11 +48,13 @@ interface Props {
   ride?: RideKind;
   /** Raises one arm to say hello. */
   wave?: () => boolean;
+  /** Leans in with both arms forward. */
+  hug?: () => boolean;
 }
 
 const NO_INK: InkId[] = [];
 
-export function Character({ look, speed = () => 0, pose, inked = NO_INK, ride, wave }: Props) {
+export function Character({ look, speed = () => 0, pose, inked = NO_INK, ride, wave, hug }: Props) {
   const all = useRef<Group>(null);
   const body = useRef<Group>(null);
   const legL = useRef<Group>(null);
@@ -108,10 +112,16 @@ export function Character({ look, speed = () => 0, pose, inked = NO_INK, ride, w
     if (wave?.()) armR.current!.rotation.set(0, 0, -2.6 + Math.sin(state.clock.elapsedTime * 11) * 0.3);
     else armR.current!.rotation.set(s * 0.9, 0, -0.12);
     const breathe = Math.sin(state.clock.elapsedTime * 2) * 0.008;
+    const close = Boolean(hug?.());
+    b.rotation.x = MathUtils.damp(b.rotation.x, close ? 0.13 : 0, 9, dt);
+    if (close) {
+      armL.current!.rotation.set(-1.15, 0, -0.1);
+      armR.current!.rotation.set(-1.15, 0, 0.1);
+    }
     b.position.y = breathe + Math.abs(Math.cos(phase.current)) * 0.06 * swing.current;
   });
 
-  const { skin, hair, shirt, trousers, shoes, hero, singlet } = look;
+  const { skin, hair, shirt, trousers, shoes, hero, bob, singlet } = look;
   const fabric = useMemo(() => (singlet ? leopardTexture(1.4) : null), [singlet]);
   useEffect(() => () => fabric?.dispose(), [fabric]);
   const leopard = fabric && <meshStandardMaterial map={fabric} roughness={0.7} />;
@@ -145,6 +155,7 @@ export function Character({ look, speed = () => 0, pose, inked = NO_INK, ride, w
             <Block key={x} size={[0.07, 0.11, 0.03]} r={0.02} position={[x, 0.37, 0.35]} color="#1d1512" />
           ))}
           {hero && <HeroFace hair={hair} skin={skin} />}
+          {bob && <BobFace hair={hair} skin={skin} />}
         </group>
       </group>
     </group>
@@ -154,8 +165,11 @@ export function Character({ look, speed = () => 0, pose, inked = NO_INK, ride, w
 function Arm({ ref_, side, look, ink, coloured }: {
   ref_: RefObject<Group | null>; side: 1 | -1; look: Look; ink: InkId; coloured: boolean;
 }) {
-  const { skin, shirt, hero, singlet } = look;
-  const texture = useMemo(() => (hero ? tattooTexture(skin, ink, coloured) : null), [hero, skin, ink, coloured]);
+  const { skin, shirt, hero, bob, singlet } = look;
+  const texture = useMemo(
+    () => (hero ? tattooTexture(skin, ink, coloured) : bob ? fineLineTexture(skin, side) : null),
+    [hero, bob, skin, ink, coloured, side],
+  );
   useEffect(() => () => texture?.dispose(), [texture]);
   return (
     <group ref={ref_} position={[SHOULDER.x * side, SHOULDER.y, 0]} rotation-z={0.12 * side}>
@@ -223,6 +237,23 @@ function Glasses() {
         <meshStandardMaterial map={armPrint} roughness={0.2} />
       </mesh>
     </group>
+  );
+}
+
+function BobFace({ hair, skin }: { hair: string; skin: string }) {
+  return (
+    <>
+      <Block size={[0.92, 0.66, 0.34]} r={0.12} position={[0, 0.38, -0.27]} color={hair} />
+      {[-0.41, 0.41].map((x) => <Block key={x} size={[0.13, 0.66, 0.6]} r={0.06} position={[x, 0.38, 0.03]} color={hair} />)}
+      <Block size={[0.78, 0.16, 0.1]} r={0.045} position={[0, 0.57, 0.34]} color={hair} />
+      {[-0.17, 0.17].map((x) => <Block key={x} size={[0.12, 0.025, 0.03]} r={0.01} position={[x, 0.44, 0.355]} color="#1d1512" />)}
+      <Block size={[0.09, 0.08, 0.06]} r={0.03} position={[0, 0.265, 0.36]} color={skin} />
+      <mesh position={[0.045, 0.238, 0.392]}>
+        <torusGeometry args={[0.042, 0.014, 8, 18]} />
+        <meshStandardMaterial color="#dfe5ea" metalness={0.3} roughness={0.2} />
+      </mesh>
+      <Block size={[0.16, 0.04, 0.03]} r={0.015} position={[0, 0.145, 0.35]} color="#b8455a" />
+    </>
   );
 }
 

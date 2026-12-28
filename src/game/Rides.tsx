@@ -13,10 +13,11 @@ export function Rides() {
 function Ride({ index, kind }: { index: number; kind: RideKind }) {
   const ref = useRef<Group>(null);
   const near = useCity((s) => s.nearRide === index);
-  const ridden = useCity((s) => s.ride === index);
   useFrame(({ clock }) => {
     const g = ref.current!;
     const at = live.rides[index];
+    // Read now: a value from the last render would drag the board along for one more frame after getting off.
+    const ridden = useCity.getState().ride === index;
     if (ridden) {
       at.x = live.pos.x;
       at.z = live.pos.z;

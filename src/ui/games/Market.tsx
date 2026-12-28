@@ -24,7 +24,7 @@ export function Market() {
         ))}
       </div>
       <p aria-live="polite">
-        {down === 0 ? 'All stalls are open.' : down === 3 ? 'Every stall is down, and the market still stands.' : `${down} down, ${3 - down} still selling. Nobody had to close the market.`}
+        {down === 0 ? 'All three apps are working.' : down === 3 ? 'All three apps are down, and the shop page itself still opens.' : `${down} down, ${3 - down} still working. The shop stays open.`}
       </p>
     </div>
   );

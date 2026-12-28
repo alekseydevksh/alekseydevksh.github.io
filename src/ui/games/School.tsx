@@ -28,7 +28,7 @@ export function School() {
       <div className={plan.weeks > WEEKS ? 'budget over' : 'budget'} aria-hidden>
         <i style={{ width: `${Math.min(100, (plan.weeks / WEEKS) * 100)}%` }} />
       </div>
-      <p aria-live="polite"><strong>{plan.weeks} of {WEEKS} weeks.</strong> {verdict || (launched ? 'Your school is open. Try another plan.' : 'The week counts are made up, the deadline was not.')}</p>
+      <p aria-live="polite"><strong>{plan.weeks} of {WEEKS} weeks.</strong> {verdict || (launched ? 'Your platform is live. Try another plan.' : 'The weeks per feature are invented. The 4-month deadline was real.')}</p>
       <div className="row"><button className="sign" onClick={launch}>Launch</button></div>
     </div>
   );

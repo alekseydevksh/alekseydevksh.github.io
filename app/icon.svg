@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#ffc93c" stroke="#22272f" stroke-width="4"/>
+  <circle cx="32" cy="12" r="7" fill="#3a281f"/>
+  <rect x="11" y="17" width="42" height="41" rx="10" fill="#e8b692"/>
+  <!-- beard: sideburns and jaw, open around the mouth -->
+  <path d="M11 33H15V44Q15 47 19 47H20Q22 42 32 42Q42 42 44 47H45Q49 47 49 44V33H53V48Q53 58 43 58H21Q11 58 11 48Z" fill="#3a281f"/>
+  <rect x="22" y="45.500" width="20" height="7.500" rx="3.700" fill="#e8b692"/>
+  <path d="M27 48.400Q32 51 37 48.400" stroke="#b4483c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M10 30V25Q10 15 20 15H44Q54 15 54 25V31Q54 33 52.500 33Q51 33 51 31V26H13V31Q13 33 11.500 33Q10 33 10 31V30Z" fill="#3a281f"/>
+  <!-- leopard glasses -->
+  <g fill="#fbe6cf" stroke="#b8691f" stroke-width="3" stroke-linejoin="round">
+    <path d="M14 30H29L27.500 38Q27 40 25 40H19Q17 40 16.300 38Z"/>
+    <path d="M50 30H35L36.500 38Q37 40 39 40H45Q47 40 47.700 38Z"/>
+  </g>
+  <path d="M29 31.500H35" stroke="#b8691f" stroke-width="3"/>
+  <g fill="#3a1d0c"><circle cx="17.500" cy="30" r="1.100"/><circle cx="23.500" cy="30" r="1.100"/><circle cx="40.500" cy="30" r="1.100"/><circle cx="46.500" cy="30" r="1.100"/></g>
+  <rect x="20.500" y="32.500" width="3.600" height="5.500" rx="1.500" fill="#1d1512"/>
+  <rect x="39.900" y="32.500" width="3.600" height="5.500" rx="1.500" fill="#1d1512"/>
+</svg>

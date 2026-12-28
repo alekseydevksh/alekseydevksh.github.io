@@ -127,7 +127,11 @@ export const useCity = create<CityState>((set) => ({
     live.way = [...tourPaths[s.tour + 1]];
     return { tour: s.tour + 1, moving: true, open: null };
   }),
-  arrive: () => set({ moving: false, ride: null }),
+  arrive: () => set((s) => {
+    // Leave the board next to the player, not under their feet. It is close enough to take again.
+    if (s.ride !== null) Object.assign(live.rides[s.ride], { x: live.pos.x + 1.4, z: live.pos.z + 0.3, turn: 0.4 });
+    return { moving: false, ride: null };
+  }),
   endTour: () => { live.way = []; set({ tour: null, moving: false }); },
   toggleNight: () => set((s) => ({ night: !s.night })),
   setAccent: (accent) => set({ accent }),
@@ -158,6 +162,10 @@ export const useCity = create<CityState>((set) => ({
   setPlates: (plates) => set({ plates }),
 }));
 
+/** How long the two stay together, in milliseconds. */
+export const KISS_MS = 3200;
+export const kissing = () => live.kiss !== null && performance.now() - live.kiss.at < KISS_MS;
+
 export const FIX_COUNT = fixes.length;
 
 /** Values that change every frame stay outside React, so moving never re-renders anything. */
@@ -175,6 +183,8 @@ export const live = {
   /** What is left of the way to the next stop of the tour. */
   way: [] as Point[],
   keys: new Set<string>(),
+  /** When it started, and where the player goes and looks meanwhile. */
+  kiss: null as { at: number; to: Point; heading: number } | null,
   /** The rep being lifted in the gym. `at` is a performance.now() timestamp. */
   rep: null as { at: number; good: boolean } | null,
 };

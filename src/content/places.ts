@@ -31,6 +31,9 @@ export interface Project extends Copy {
   stack?: string[];
 }
 
+/** The public address. Link previews and search engines need it in full. */
+export const SITE_URL = 'https://alekseydevksh.github.io';
+
 export const person = {
   name: 'Aliaksei Dzeuksh',
   role: 'Senior Frontend Engineer',
@@ -74,9 +77,9 @@ export const platformTabs = [
   {
     id: 'migration',
     label: 'Migration',
-    lead: 'The old tower ran on FreeMarker templates. Tap a floor to move it to Next.js. The city stays open while you work, just as ours did.',
+    lead: 'A two-year migration from FreeMarker templates to Next.js. We moved the site piece by piece, without stopping work on new features. Tap a floor to move it.',
     points: [
-      '200+ components moved one by one over two years',
+      '200+ components moved one by one over 2 years',
       'Pages render on the server and pull data from a CMS, a BFF service and third-party APIs',
       'The old stack was switched off in 2026',
     ],
@@ -84,7 +87,7 @@ export const platformTabs = [
   {
     id: 'system',
     label: 'Design system',
-    lead: 'Every building here picked its own colour. Choose one token and the city agrees.',
+    lead: 'A design system keeps every page consistent. Here each building has its own colour. Choose one, and the whole city changes.',
     points: [
       'About 100 complex components and 100+ building blocks on Figma tokens',
       'A new component went from 5–6 days to 2–3',
@@ -94,9 +97,9 @@ export const platformTabs = [
   {
     id: 'quality',
     label: 'Quality',
-    lead: 'The parts guests never notice, which is the point.',
+    lead: 'Speed, accessibility and tests. Users do not see this work, but they feel it.',
     points: [
-      'Key booking pages reach a good LCP, under 2.5 seconds',
+      'Key booking pages show their main content in under 2.5 seconds',
       'Accessibility checks to WCAG 2.1 AA run on components in Storybook',
       'Visual, unit and component tests guard every release',
     ],
@@ -105,17 +108,17 @@ export const platformTabs = [
 
 /** The billboards. `icon` is drawn in a 24 by 24 box. The most telling ones come first. */
 export const industries = [
-  { name: 'Travel', colour: '#1f7f9c', where: 'Productive Edge, freelance', text: 'A booking platform for many markets, and tourism clients as a freelancer.', icon: 'M12 2L13.6 9L22 14V16L13.6 13.6L13 18.5L15.5 20.4V22L12 21L8.5 22V20.4L11 18.5L10.4 13.6L2 16V14L10.4 9Z' },
+  { name: 'Travel', colour: '#1f7f9c', where: 'Productive Edge, freelance', text: 'A multi-market travel booking platform at Productive Edge. Before that, freelance projects for tourism clients.', icon: 'M12 2L13.6 9L22 14V16L13.6 13.6L13 18.5L15.5 20.4V22L12 21L8.5 22V20.4L11 18.5L10.4 13.6L2 16V14L10.4 9Z' },
   { name: 'E-commerce', colour: '#a8437a', where: 'EffectiveSoft, Abiatec, freelance', text: 'Two award-winning stores, a shop with 200,000+ visitors a month, and stores for small businesses.', icon: 'M5 8H19L20 21H4ZM8.5 8A3.5 3.5 0 0 1 15.5 8H14A2 2 0 0 0 10 8Z' },
-  { name: 'Finance', colour: '#2f7a5a', where: 'EffectiveSoft, Abiatec, freelance', text: 'An investment platform redesign, a pension app, web applications for banks, and fintech clients as a freelancer.', icon: 'M12 3L21 8V10H3V8ZM5 11H8V18H5ZM10.5 11H13.5V18H10.5ZM16 11H19V18H16ZM3 19H21V21H3Z' },
+  { name: 'Finance', colour: '#2f7a5a', where: 'EffectiveSoft, Abiatec, freelance', text: 'An investment platform redesign and a pension app at EffectiveSoft, web applications for banks at Abiatec, and freelance projects for fintech clients.', icon: 'M12 3L21 8V10H3V8ZM5 11H8V18H5ZM10.5 11H13.5V18H10.5ZM16 11H19V18H16ZM3 19H21V21H3Z' },
   { name: 'Education', colour: '#b8452f', where: 'Productive Edge', text: 'I led the frontend of an education platform MVP that launched in 4 months.', icon: 'M12 4L23 9L12 14L1 9ZM6 12.5L12 15.5L18 12.5V17C15 20 9 20 6 17Z' },
   { name: 'Retail', colour: '#c0621a', where: 'Productive Edge', text: 'I started the design system of a store-management app that is used worldwide.', icon: 'M4 4H20L22 10H2ZM4 11H20V21H14V15H10V21H4Z' },
-  { name: 'Healthcare', colour: '#c23b3b', where: 'Abiatec', text: 'Web applications for healthcare clients.', icon: 'M9 3H15V9H21V15H15V21H9V15H3V9H9Z' },
+  { name: 'Healthcare', colour: '#c23b3b', where: 'EffectiveSoft, Abiatec', text: 'Web applications for healthcare clients.', icon: 'M9 3H15V9H21V15H15V21H9V15H3V9H9Z' },
   { name: 'Energy', colour: '#8a6a10', where: 'Abiatec', text: 'Web applications for energy clients.', icon: 'M14 2L4 14H11L9 22L20 9H13Z' },
   { name: 'Construction', colour: '#6a5a4a', where: 'Abiatec', text: 'Web applications for construction clients.', icon: 'M2 4H10V9H2ZM12 4H22V9H12ZM2 11H6V16H2ZM8 11H16V16H8ZM18 11H22V16H18ZM2 18H10V22H2ZM12 18H22V22H12Z' },
-  { name: 'Time management', colour: '#3d7f62', where: 'Freelance', text: 'The website of Everhour. It is in the Freelance building.', icon: 'M12 2A10 10 0 1 0 12.01 2ZM11 6H13V11.4L17 14L16 15.7L11 12.6Z' },
-  { name: 'Entertainment', colour: '#7a4fb0', where: 'Freelance', text: 'Client work next to my main job, 2012 to 2019.', icon: 'M9 4L20 2V16A3.4 3 0 1 1 18 13.4V7L11 8.4V19A3.4 3 0 1 1 9 16.4Z' },
-  { name: 'Space', colour: '#2b3f78', where: 'Freelance', text: 'Work for Space Awareness, space-awareness.org.', icon: 'M12 1C16 4 17 9 16 14L19 17V21L15 18H9L5 21V17L8 14C7 9 8 4 12 1ZM12 7A2 2 0 1 0 12.01 7ZM10 19H14L12 23Z' },
+  { name: 'Time management', colour: '#3d7f62', where: 'Freelance', text: 'The website of Everhour, a time tracker. You can see it in the Freelance building.', icon: 'M12 2A10 10 0 1 0 12.01 2ZM11 6H13V11.4L17 14L16 15.7L11 12.6Z' },
+  { name: 'Entertainment', colour: '#7a4fb0', where: 'Freelance', text: 'Freelance projects for entertainment clients, 2012 to 2019.', icon: 'M9 4L20 2V16A3.4 3 0 1 1 18 13.4V7L11 8.4V19A3.4 3 0 1 1 9 16.4Z' },
+  { name: 'Space', colour: '#2b3f78', where: 'Freelance', text: 'A freelance project for Space Awareness (space-awareness.org).', icon: 'M12 1C16 4 17 9 16 14L19 17V21L15 18H9L5 21V17L8 14C7 9 8 4 12 1ZM12 7A2 2 0 1 0 12.01 7ZM10 19H14L12 23Z' },
 ] as const;
 
 /** What the company buildings open. The number is the total, the projects are the ones with a story here. */
@@ -141,9 +144,9 @@ export const projects: Record<ProjectId, Project> = {
     name: 'AI workflow',
     colour: '#7a4fb0',
     title: 'AI-assisted development workflow',
-    role: 'Co-designed this way of working for the booking platform',
+    role: 'Co-designed this way of working for the multi-market travel booking platform',
     stack: ['Cursor', 'Claude Code', 'Figma MCP', 'OpenSpec'],
-    lead: 'Robots build, a person decides. Agents turn a design into tested code, and an engineer reviews every change. Send a design down the line.',
+    lead: 'Robots build, a person decides. Agents turn a design into tested code, and an engineer reviews every change. Press the button to see it work.',
     points: [
       'The frontend team has used it every day for a year',
       'Our own AI skills teach the agents the rules of the design system',
@@ -156,7 +159,7 @@ export const projects: Record<ProjectId, Project> = {
     title: 'Education platform MVP, live in 4 months',
     role: 'Frontend team lead, 4 engineers',
     stack: ['Next.js', 'Redux', 'Bootstrap', 'Auth0'],
-    lead: 'From zero to launch. We had 16 weeks, so the hard part was choosing. What would you put in?',
+    lead: 'We built it from zero in 4 months, so the hard part was choosing what to build first. What would you choose?',
     points: [
       'Registration, content pages, courses and badges, live after 4 months',
       'We cut the scope to the core and used ready-made services where we could',
@@ -169,7 +172,7 @@ export const projects: Record<ProjectId, Project> = {
     title: 'Jira-like app for managing team tasks',
     role: 'Frontend team lead, 3 engineers',
     stack: ['React', 'TypeScript', 'Material UI', 'Formik', 'Firebase'],
-    lead: 'People in a company use it to give each other tasks and follow them until they are done. Clear the board: drag the tasks, or tap them.',
+    lead: 'People in a company use it to give each other tasks and follow them until they are done. Try it: finish all the tasks by dragging or tapping them.',
     points: [
       'Assign a task, move it across the board, see who works on what',
       'Everybody sees changes at once, through live notifications',
@@ -182,7 +185,7 @@ export const projects: Record<ProjectId, Project> = {
     title: 'Store management app used worldwide',
     role: '2020. Started the design system',
     stack: ['React', 'Redux', 'TypeScript', 'Storybook', 'Lerna', 'Jest', 'Cypress'],
-    lead: 'Staff around the world run their stores with this app. It had no design system, so I started one. Pick a button and give it to every store.',
+    lead: 'Staff around the world run their stores with this app. It had no design system, so I started one. Pick a button and see it change in every store.',
     points: [
       'The design system is still in use today',
       'Accessibility checks were part of it from the start',
@@ -204,7 +207,7 @@ export const projects: Record<ProjectId, Project> = {
     title: 'Admin panel, web app and mobile app',
     role: 'Backend, web and mobile in one project',
     stack: ['Node.js', 'Express', 'MySQL', 'React', 'Redux', 'React Native'],
-    lead: 'A German pension provider. I worked on the server, the web app and the phone app. Publish a text and look at the roof.',
+    lead: 'myPension is a German pension provider. I worked on the server, the web app and the phone app. Publish a text and see it on the web and the phone at once.',
     points: [
       'Built the admin panel end to end: the database, the API and the page editor',
       'Moved the old jQuery app to React and Redux',
@@ -225,7 +228,7 @@ export const projects: Record<ProjectId, Project> = {
     colour: '#a8437a',
     title: 'Two award-winning online stores',
     role: 'Built both online stores',
-    lead: 'Two of the online stores I built here won awards. Open the curtains.',
+    lead: 'Two of the online stores I built here won awards. Tap a curtain to see them.',
     points: ['1st and 3rd place in the Best Online Store of Belarus awards'],
   },
   webapps: {
@@ -245,7 +248,7 @@ export const projects: Record<ProjectId, Project> = {
     colour: '#3d8f62',
     title: 'The website of a time tracker',
     role: 'The whole website frontend, built alone',
-    lead: 'Everhour makes a time tracker, and I built the frontend of its main website. Now track one hour: stop the clock at 60 minutes.',
+    lead: 'Everhour makes a time tracker, and I built the frontend of its main website. And a small game: stop the clock at exactly 60 minutes.',
     points: [
       'The full design with all its animations',
       'Including the page about the Everhour and Asana integration',
@@ -271,7 +274,7 @@ export const projects: Record<ProjectId, Project> = {
     title: 'Micro-frontend marketplace',
     role: 'My own project, 2026',
     stack: ['React', 'Module Federation 2.0', 'Zod', 'Playwright', 'Sentry'],
-    lead: 'One shop made of four small apps that ship on their own. When one breaks, the others keep selling. Try it.',
+    lead: 'One online shop made of four small apps, each released separately. When one breaks, the others keep working. Break one and see.',
     points: [
       'A React shell loads three other apps while the page runs',
       'Every app has its own error boundary with a retry',
@@ -287,7 +290,7 @@ export const projects: Record<ProjectId, Project> = {
     colour: '#27568f',
     title: 'Three more projects of my own',
     role: 'My own projects, 2026',
-    lead: 'All of them are open, so you can read the code before you talk to me.',
+    lead: 'The code of all three is public, so you can read it before we talk.',
     points: [
       'Frontend Pattern Lab: interactive lessons on architecture for large React apps',
       'Design System Copilot: a chat in Next.js with a NestJS API that streams Claude answers',
@@ -342,7 +345,7 @@ export const places: Record<PlaceId, Place> = {
     map: 'Productive Edge',
     title: '8+ client projects since 2019',
     role: 'Warsaw. Senior engineer, and frontend team lead on two projects',
-    lead: 'The tower is the latest and biggest one. Three earlier projects are next to it, and so is the way we work with AI.',
+    lead: 'The tower is my latest and biggest project, a multi-market travel booking platform. Next to it are three earlier projects and the way we work with AI.',
     points: [],
   },
   effective: {
@@ -362,7 +365,7 @@ export const places: Record<PlaceId, Place> = {
     map: 'Abiatec',
     title: '30+ web applications, 20 from scratch',
     role: 'Minsk, 2014 to 2016. Software engineer',
-    lead: 'Many clients, many industries, and two shops with a prize.',
+    lead: 'I built for clients in five industries, and two of my online stores won awards.',
     points: [],
   },
   freelance: {
@@ -370,9 +373,9 @@ export const places: Record<PlaceId, Place> = {
     sign: 'FREELANCE + MY OWN',
     name: 'freelance and my own projects',
     map: 'Freelance',
-    title: 'Clients of my own, and code of my own',
+    title: 'Freelance clients and my own projects',
     role: 'Remote. Clients from 2012 to 2019, my own projects in 2026',
-    lead: 'The first two are client work next to my main job. The other two are what I build for myself now.',
+    lead: 'The first two are freelance work I did next to my main job. The other two are projects I build for myself.',
     points: [],
   },
   arcade: {
@@ -381,7 +384,7 @@ export const places: Record<PlaceId, Place> = {
     name: 'my tech stack',
     map: 'Stack',
     title: 'My tech stack, as a snake game',
-    lead: 'The snake only eats things I have worked with.',
+    lead: 'Everything the snake eats is a technology I have worked with.',
     points: [],
   },
   underground: {
@@ -389,7 +392,7 @@ export const places: Record<PlaceId, Place> = {
     sign: 'BACKEND',
     map: 'Backend',
     title: 'Backend: what runs below the page',
-    lead: 'Turn the pipes until data gets from the database to the screen.',
+    lead: 'A small puzzle: turn the pipes so that data gets from the database to the screen.',
     points: [
       'Built a full admin panel for a client: Node.js and Express API, MySQL, React',
       'NestJS, GraphQL and PostgreSQL in my own projects and an RS School course',
@@ -402,7 +405,7 @@ export const places: Record<PlaceId, Place> = {
     sign: 'PERFORMANCE',
     map: 'Speed',
     title: 'Performance and accessibility',
-    lead: 'This page is slow and hard to use. Fix it.',
+    lead: 'This demo page is slow and hard to use. Switch on the fixes one by one.',
     points: [
       'Key booking pages load their main content in under 2.5 seconds',
       'Accessibility to WCAG 2.1 AA is part of the work from day one',
@@ -415,7 +418,7 @@ export const places: Record<PlaceId, Place> = {
     sign: 'LEADERSHIP',
     map: 'Team',
     title: 'Two teams led, three engineers mentored',
-    lead: 'Good code matters, and so do the people who write it. Help the juniors on the roof grow.',
+    lead: 'Good code matters, and so do the people who write it. Choose how to help the juniors, and watch them grow on the roof.',
     points: [
       'Frontend team lead twice at Productive Edge: 4 engineers on the education platform, 3 on the task management app',
       'Code reviews, 1:1s and mentoring on both projects',
@@ -452,13 +455,46 @@ export const places: Record<PlaceId, Place> = {
   },
 };
 
-/** The one-minute tour: what a recruiter should know after five stops. The way between them is in `world.ts`. */
-export const tour: { place: PlaceId; title: string; text: string }[] = [
-  { place: 'industries', title: '14 years, 11 industries', text: 'I am a senior frontend engineer. I have built for travel, e-commerce, finance, education, retail and six more industries.' },
-  { place: 'productive', title: 'Productive Edge, since 2019', text: 'I co-own the frontend architecture of a travel booking platform. We moved 200+ components to Next.js. A design system and AI cut the work on one component from 5–6 days to 1–1.5.' },
-  { place: 'effective', title: 'EffectiveSoft and Abiatec, 2014 to 2019', text: '10 major projects and two Project Excellence Awards here, and before that 30+ web applications next door.' },
-  { place: 'team', title: 'I lead and teach', text: 'I led two frontend teams, mentored three engineers and held 30+ technical interviews.' },
-  { place: 'post', title: 'Shall we talk?', text: 'I live in Warsaw and can work in Poland without sponsorship. I speak English (C1) and Polish (B1+).' },
+/**
+ * The one-minute tour: what a recruiter should know after six stops. A company stop sums up all the work there,
+ * the building has the details. The way between the stops is in `world.ts`.
+ */
+export const tour: { place: PlaceId; title: string; facts?: [number: string, text: string][]; text: string }[] = [
+  {
+    place: 'industries',
+    title: 'Is your industry up there?',
+    facts: [['14', 'years'], ['60+', 'projects'], ['11', 'industries']],
+    text: 'I have built a multi-market travel booking platform, award-winning online stores, an investment platform and an education platform. If yours is missing, one billboard is still free.',
+  },
+  {
+    place: 'productive',
+    title: 'Productive Edge, since 2019',
+    facts: [['8+', 'client projects'], ['2', 'design systems started'], ['~75%', 'less time per component']],
+    text: 'Senior engineer and frontend team lead at a consultancy for Fortune 1000 clients. I worked on an education platform, a task manager and a store system used worldwide. The latest and biggest is a multi-market travel booking platform: I co-own its frontend architecture, and in a 2-year migration we moved 200+ components to Next.js.',
+  },
+  {
+    place: 'effective',
+    title: 'EffectiveSoft, 2016 to 2019',
+    facts: [['10', 'major projects'], ['2', 'Project Excellence Awards'], ['+50%', 'assets on a redesigned platform']],
+    text: 'I worked on the whole product, not only the frontend. I redesigned an investment platform, built a CMS with its own Node.js API, and shipped a React Native app to the App Store and Google Play.',
+  },
+  {
+    place: 'abiatec',
+    title: 'Abiatec, 2014 to 2016',
+    facts: [['30+', 'web applications'], ['~7M', 'users reached'], ['2', 'online store awards']],
+    text: 'Frontends for banking, e-commerce, construction, healthcare and energy, 20 of them from scratch. Two of my stores took 1st and 3rd place in the Best Online Store of Belarus awards.',
+  },
+  {
+    place: 'team',
+    title: 'I lead and teach',
+    facts: [['2', 'frontend teams led'], ['30+', 'technical interviews'], ['3', 'developers mentored']],
+    text: 'I led teams of four and three engineers, with code reviews, 1:1s and onboarding. One of them launched an education platform in four months.',
+  },
+  {
+    place: 'post',
+    title: 'Shall we talk?',
+    text: 'I live in Warsaw and can work in Poland without sponsorship. I speak English (C1) and Polish (B1+).',
+  },
 ];
 
 /** Parts of the city. The large map names them. */
