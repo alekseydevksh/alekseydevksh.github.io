@@ -345,14 +345,15 @@ html:has(.cv-page) { background: #e4e0d8; }
 .cv h3, .cv h4 { margin: 0; font-size: inherit; line-height: inherit; }
 .cv h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: 8pt; font-weight: 400; }
 .cv h2 + h3 { margin-top: 0; }
-.cv h4 { margin: 5pt 0 4pt; }
+.cv h4 { margin: 5pt 0 4pt 3.5mm; }
+.cv .key { margin: 3pt 0 0 3.5mm; }
 .cv .headline { margin: 4pt 0; font-size: 11.4pt; font-weight: 700; }
 .cv .about { margin: 3pt 0; font-style: italic; }
 .cv .stack { margin: 4pt 0 0 3.5mm; font-style: italic; }
 .cv ul { margin: 3pt 0 0; padding-left: 8.4mm; }
 .cv li { padding-left: 0; }
 .cv .consent { margin-top: 10pt; color: #666; font-size: 8.5pt; font-style: italic; }
-@media (max-width: 700px) { .cv { padding: 1.5rem 1.1rem; font-size: 1rem; line-height: 1.4; } .cv ul { padding-left: 1.2rem; } .cv li + li { margin-top: 0.3rem; } .cv .stack { margin-left: 0; } }
+@media (max-width: 700px) { .cv { padding: 1.5rem 1.1rem; font-size: 1rem; line-height: 1.4; } .cv ul { padding-left: 1.2rem; } .cv li + li { margin-top: 0.3rem; } .cv h4, .cv .key, .cv .stack { margin-left: 0; } }
 @page { size: A4; margin: 11mm 10mm 9mm; }
 @media print {
   html:has(.cv-page) { background: #fff; }

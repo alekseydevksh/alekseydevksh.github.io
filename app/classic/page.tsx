@@ -35,7 +35,7 @@ export default function Classic() {
         <h2>EXPERIENCE</h2>
         <h3><span><strong>Senior Software Engineer</strong> | <a href="https://www.productiveedge.com/">Productive Edge</a> – Warsaw, Poland</span> <span>Dec 2019 – Present</span></h3>
         <p>Worked on 8+ client projects as a senior engineer and frontend team lead at a digital consultancy serving Fortune 1000 clients. This included architecture decisions, code reviews, and mentoring.</p>
-        <p><strong>Key project:</strong> multi-market travel booking platform (Next.js, Magnolia CMS); co-owned the frontend architecture and tooling.</p>
+        <p className="key"><strong>Key project:</strong> multi-market travel booking platform (Next.js, Magnolia CMS); co-owned the frontend architecture and tooling.</p>
         <ul>
           <li>Migrated the full CMS UI (200+ components) from FreeMarker templates to server-rendered Next.js. I was one of the first to propose the move. We went component by component for 2 years, kept shipping features, and retired the legacy stack in 2026.</li>
           <li>Integrated the Next.js frontend with Magnolia CMS (headless), a BFF service, and third-party pricing and availability APIs.</li>
