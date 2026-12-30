@@ -34,7 +34,7 @@ export default function Classic() {
 
         <h2>EXPERIENCE</h2>
         <h3><span><strong>Senior Software Engineer</strong> | <a href="https://www.productiveedge.com/">Productive Edge</a> – Warsaw, Poland</span> <span>Dec 2019 – Present</span></h3>
-        <p className="about">Digital consultancy serving Fortune 1000 clients. Worked on 8+ client projects as a senior engineer and frontend team lead, with responsibility for architecture decisions, code reviews, and mentoring.</p>
+        <p>Worked on 8+ client projects as a senior engineer and frontend team lead at a digital consultancy serving Fortune 1000 clients. This included architecture decisions, code reviews, and mentoring.</p>
         <p><strong>Key project:</strong> multi-market travel booking platform (Next.js, Magnolia CMS); co-owned the frontend architecture and tooling.</p>
         <ul>
           <li>Migrated the full CMS UI (200+ components) from FreeMarker templates to server-rendered Next.js. I was one of the first to propose the move. We went component by component for 2 years, kept shipping features, and retired the legacy stack in 2026.</li>
@@ -48,7 +48,7 @@ export default function Classic() {
           <li>Handled backend changes in the Java-based Magnolia CMS when features required them: extended content models and component dialogs, wrote Groovy content-migration scripts, and adapted the content delivery layer for the Next.js frontend.</li>
           <li>Took part in production on-call: investigated incidents and shipped hotfixes.</li>
         </ul>
-        <h4>Earlier projects</h4>
+        <h4>Earlier work at Productive Edge:</h4>
         <ul>
           <li><strong>Frontend Team Lead</strong>, education platform MVP (registration, CMS, LMS, badges): led 4 frontend engineers and launched in 4 months on Next.js, Redux, and Bootstrap. Cut scope to the core and used ready-made services such as Auth0.</li>
           <li><strong>Frontend Team Lead</strong>, Jira-like task management app for assigning, reassigning, and tracking tasks: led 3 frontend engineers building a TypeScript and React SPA with Material UI, drag-and-drop, Formik/Yup forms, and real-time Firebase notifications.</li>
