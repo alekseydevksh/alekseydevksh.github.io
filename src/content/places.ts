@@ -476,7 +476,7 @@ export const tour: { place: PlaceId; title: string; facts?: [number: string, tex
     place: 'effective',
     title: 'EffectiveSoft, 2016 to 2019',
     facts: [['10', 'major projects'], ['2', 'Project Excellence Awards'], ['+50%', 'assets on a redesigned platform']],
-    text: 'I worked on the whole product, not only the frontend. I redesigned an investment platform, built a CMS with its own Node.js API, and shipped a React Native app to the App Store and Google Play.',
+    text: 'I worked on the whole product, not only the frontend. I rebuilt an investment platform with my team, built a CMS with its own Node.js API, and shipped a React Native app to the App Store and Google Play.',
   },
   {
     place: 'abiatec',
